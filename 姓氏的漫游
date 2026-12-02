@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>姓氏的漫游 · 欧洲家族名的地域标志与迁徙变迁</title>
+<script src="https://fastly.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<style>
+:root{
+  --parchment:#ece2cf;
+  --parchment-2:#e2d4ba;
+  --ink:#2a1f18;
+  --ink-soft:#4a3826;
+  --gold:#a67c3d;
+  --gold-light:#c9a35e;
+  --wine:#6b2f2f;
+  --sepia:#6f553f;
+  --line:#b89b6e;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background-color:var(--parchment);
+  background-image:
+    radial-gradient(rgba(120,90,50,0.10) 1px, transparent 1px),
+    linear-gradient(180deg,#f0e7d5 0%,#e6d8bd 100%);
+  background-size:26px 26px, 100% 100%;
+  color:var(--ink);
+  font-family:'Noto Serif SC','Playfair Display',Georgia,serif;
+  font-size:1.05rem;
+  line-height:1.85;
+}
+.vignette{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse at center, transparent 50%, rgba(60,38,18,0.28) 100%);
+}
+.container{max-width:1120px;margin:0 auto;padding:3rem 2rem;position:relative;z-index:1;}
+
+/* ===== 扉页 ===== */
+.cover{
+  text-align:center;padding:4rem 1rem 3rem;
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,250,238,0.55),rgba(226,212,186,0.45));
+  box-shadow:0 6px 26px rgba(70,48,22,0.18), inset 0 0 60px rgba(120,90,50,0.12);
+  position:relative;
+}
+.cover::before,.cover::after{
+  content:"";position:absolute;left:18px;right:18px;height:1px;background:var(--gold);
+}
+.cover::before{top:14px;}.cover::after{bottom:14px;}
+.script-title{
+  font-family:'Great Vibes',cursive;
+  font-size:3.2rem;color:var(--wine);line-height:1.1;margin-bottom:0.3em;
+}
+h1{
+  font-family:'Playfair Display','Noto Serif SC',serif;
+  font-weight:700;letter-spacing:0.12em;font-size:2.1rem;color:var(--ink);
+}
+.subtitle{font-style:italic;color:var(--sepia);margin-top:1rem;font-size:1.1rem;}
+.ornament{color:var(--gold);letter-spacing:0.6rem;text-align:center;margin:1.2rem 0;}
+.epigraph{
+  max-width:620px;margin:1.6rem auto 0;font-style:italic;color:var(--ink-soft);
+  border-left:2px solid var(--gold);border-right:2px solid var(--gold);padding:0.6rem 1.4rem;
+}
+
+/* ===== 章节 ===== */
+section{margin:4.2rem 0;}
+h2{
+  font-family:'Playfair Display','Noto Serif SC',serif;
+  font-size:1.7rem;color:var(--wine);margin-bottom:1.2rem;letter-spacing:0.06em;
+}
+h2 .script{font-family:'Great Vibes',cursive;font-size:1.4rem;color:var(--gold);margin-right:0.5em;}
+.text-block{
+  background:rgba(255,250,238,0.6);border:1px solid var(--line);
+  padding:2.2rem 2.6rem;border-radius:4px;
+  box-shadow:0 3px 14px rgba(70,48,22,0.12);
+}
+.text-block p{margin-bottom:1.1em;text-indent:2em;}
+.dropcap::first-letter{
+  font-family:'Playfair Display',serif;font-size:2.6rem;float:left;line-height:1;
+  color:var(--wine);padding-right:0.3em;padding-top:0.15em;
+}
+
+/* ===== 搜索 ===== */
+.search-panel{
+  background:rgba(255,250,238,0.7);border:1px solid var(--line);
+  padding:1.8rem 2rem;border-radius:4px;
+}
+.search-box{display:flex;gap:0.8rem;flex-wrap:wrap;align-items:center;}
+.search-box input{
+  flex:1;min-width:220px;padding:0.7rem 1rem;font-family:inherit;font-size:1rem;
+  background:#fbf4e4;border:1px solid var(--gold);border-radius:3px;color:var(--ink);
+}
+.search-box input:focus{outline:none;border-color:var(--wine);box-shadow:0 0 0 2px rgba(107,47,47,0.15);}
+.search-box button{
+  padding:0.7rem 1.6rem;font-family:'Noto Serif SC',serif;font-size:1rem;cursor:pointer;
+  background:var(--wine);color:var(--parchment);border:1px solid var(--wine);border-radius:3px;
+  letter-spacing:0.15em;
+}
+.search-box button:hover{background:var(--gold);border-color:var(--gold);}
+.search-hint{font-size:0.85rem;color:var(--sepia);margin-top:0.7rem;font-style:italic;}
+.search-stats{font-size:0.85rem;color:var(--gold);margin-top:0.4rem;}
+.search-result{margin-top:1.2rem;min-height:60px;}
+.result-card{
+  border-left:3px solid var(--gold);padding:0.8rem 1.2rem;background:rgba(236,212,186,0.35);
+  margin-bottom:0.8rem;
+}
+.result-card strong{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--wine);}
+.result-card .meta{color:var(--sepia);font-size:0.92rem;margin-top:0.3rem;}
+.result-card .meaning{margin-top:0.3rem;}
+.not-found{color:var(--sepia);font-style:italic;padding:0.6rem 0.2rem;}
+
+/* ===== 图表容器 ===== */
+.chart-wrap{
+  background:rgba(255,250,238,0.7);border:1px solid var(--line);
+  padding:1.6rem;border-radius:4px;margin:1.4rem 0;
+  box-shadow:0 3px 14px rgba(70,48,22,0.1);
+}
+.chart-title{font-family:'Playfair Display','Noto Serif SC',serif;font-size:1.25rem;color:var(--sepia);margin-bottom:0.6rem;}
+.chart-title em{color:var(--gold);}
+#map,#sankey,#bar{width:100%;height:540px;}
+.caption{font-size:0.88rem;color:var(--sepia);text-align:center;margin-top:0.6rem;font-style:italic;}
+
+/* ===== 时间轴 ===== */
+.timeline-bar{display:flex;gap:0.6rem;margin:1rem 0 0.4rem;flex-wrap:wrap;}
+.timeline-bar button{
+  padding:0.6rem 1.4rem;font-family:'Playfair Display',serif;font-size:1.05rem;cursor:pointer;
+  background:#fbf4e4;border:1px solid var(--gold);border-radius:3px;color:var(--ink-soft);
+}
+.timeline-bar button.active{background:var(--wine);color:var(--parchment);border-color:var(--wine);}
+.era-narrative{
+  background:rgba(107,47,47,0.06);border-left:3px solid var(--wine);
+  padding:1rem 1.4rem;margin-top:1rem;font-style:italic;color:var(--ink-soft);
+}
+
+/* ===== 姓氏卡片 ===== */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem;margin-top:1.4rem;}
+.surname-card{
+  background:rgba(255,250,238,0.75);border:1px solid var(--line);padding:1.1rem 1.2rem;border-radius:3px;
+}
+.surname-card .country{font-family:'Playfair Display',serif;font-weight:700;color:var(--wine);font-size:1.1rem;}
+.surname-card .region{font-size:0.82rem;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;}
+.surname-card ul{list-style:none;margin-top:0.6rem;}
+.surname-card li{padding:0.35rem 0;border-top:1px dashed var(--line);}
+.surname-card li:first-child{border-top:none;}
+.surname-card .nm{font-family:'Playfair Display',serif;color:var(--ink);}
+.surname-card .ty{font-size:0.8rem;color:var(--sepia);}
+
+/* ===== 后缀词条 ===== */
+.glossary{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;}
+.gloss-item{background:rgba(255,250,238,0.65);border:1px solid var(--line);padding:1.1rem 1.3rem;border-radius:3px;}
+.gloss-item .sfx{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--gold);}
+.gloss-item p{margin-top:0.4rem;font-size:0.95rem;}
+
+.source{margin-top:4rem;font-size:0.86rem;color:var(--sepia);border-top:1px solid var(--line);padding-top:1.5rem;}
+
+/* ===== 四类姓氏卡片 ===== */
+.type-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1.4rem;}
+.type-card{background:rgba(255,250,238,0.7);border:1px solid var(--line);padding:1.2rem 1.3rem;border-radius:3px;}
+.type-card .tn{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--wine);}
+.type-card .te{font-size:0.85rem;color:var(--gold);letter-spacing:0.08em;margin:0.2rem 0 0.6rem;}
+.type-card p{font-size:0.93rem;}
+/* ===== 压力测试 ===== */
+.test-controls{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin:1rem 0;}
+.test-controls label{display:flex;align-items:center;gap:0.5rem;color:var(--sepia);font-size:0.95rem;}
+.test-controls select{
+  padding:0.55rem 0.9rem;font-family:inherit;font-size:1rem;
+  background:#fbf4e4;border:1px solid var(--gold);border-radius:3px;color:var(--ink);
+}
+.event-btns{display:flex;flex-wrap:wrap;gap:0.5rem;}
+.event-btns button{
+  padding:0.5rem 0.95rem;font-size:0.9rem;cursor:pointer;
+  background:#fbf4e4;border:1px solid var(--gold);border-radius:3px;color:var(--ink-soft);
+}
+.event-btns button.active{background:var(--wine);color:var(--parchment);border-color:var(--wine);}
+.event-btns button.done{background:var(--gold);color:var(--parchment);border-color:var(--gold);}
+#testMap{width:100%;height:420px;}
+.test-feedback{border-left:3px solid var(--wine);background:rgba(107,47,47,0.06);padding:1rem 1.3rem;margin-top:0.8rem;min-height:80px;font-size:0.96rem;}
+.test-feedback .fb-hint{color:var(--sepia);font-style:italic;}
+.test-feedback .fb-title{font-family:'Playfair Display',serif;color:var(--wine);font-weight:700;margin-right:0.4rem;}
+
+/* ===== 贵族标识鉴定所 ===== */
+.herald-room{
+  background:linear-gradient(180deg,rgba(255,250,238,0.82),rgba(226,212,186,0.7));
+  border:1px solid var(--line);
+}
+.herald-top{display:flex;flex-wrap:wrap;gap:0.8rem;align-items:center;justify-content:space-between;margin:1rem 0;}
+.herald-progress{font-family:'Playfair Display',serif;color:var(--wine);font-size:1rem;letter-spacing:0.1em;}
+.herald-desk{
+  position:relative;background:
+    repeating-linear-gradient(90deg,rgba(120,90,50,0.06) 0 1px,transparent 1px 34px),
+    radial-gradient(ellipse at 50% 40%,#f3e9d2,#ddceb0);
+  border:1px solid var(--line);border-radius:4px;padding:2.2rem 2rem;
+  box-shadow:inset 0 0 40px rgba(120,90,50,0.16);min-height:300px;
+  cursor:default;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.2rem;
+}
+.herald-desk .lens{
+  position:absolute;width:150px;height:150px;border-radius:50%;pointer-events:none;z-index:6;
+  border:2px solid rgba(166,124,61,0.55);
+  box-shadow:0 0 0 1px rgba(255,250,238,0.6), inset 0 0 22px rgba(201,163,94,0.35);
+  background:radial-gradient(circle,rgba(255,250,238,0.28),rgba(255,250,238,0.05));
+  transform:translate(-50%,-50%);opacity:0;transition:opacity .2s;
+}
+.plaque{
+  position:relative;display:inline-block;min-width:340px;max-width:100%;
+  padding:1.4rem 2rem;border-radius:3px;
+  background:linear-gradient(160deg,#e8d6ae,#d3bd8e 45%,#c3a97a);
+  border:1px solid #8a6a3c;
+  box-shadow:0 4px 14px rgba(70,48,22,0.25), inset 0 0 24px rgba(255,250,238,0.35);
+}
+.plaque::after{content:"";position:absolute;inset:6px;border:1px solid rgba(138,106,60,0.5);border-radius:2px;}
+.plaque .pname{
+  position:relative;z-index:2;font-family:'Playfair Display',serif;font-size:1.85rem;color:#3a2a1d;
+  letter-spacing:0.02em;text-align:center;
+}
+.plaque .pmini{position:relative;z-index:2;text-align:center;font-size:0.8rem;color:#6f553f;letter-spacing:0.16em;margin-top:0.35rem;}
+.plaque .affix{transition:color .25s,text-shadow .25s;}
+.plaque .affix.lit{color:#8a5c10;text-shadow:0 0 10px rgba(201,163,94,0.95),0 0 22px rgba(166,124,61,0.6);}
+.herald-judge{display:flex;flex-wrap:wrap;gap:0.8rem;margin-top:1.4rem;align-items:center;}
+.herald-judge button{
+  padding:0.7rem 1.6rem;font-family:'Noto Serif SC',serif;font-size:1rem;cursor:pointer;
+  background:#fbf4e4;border:1px solid var(--gold);border-radius:3px;color:var(--ink);letter-spacing:0.1em;
+}
+.herald-judge button:hover{background:var(--wine);color:var(--parchment);border-color:var(--wine);}
+.herald-judge .tip{font-size:0.85rem;color:var(--sepia);font-style:italic;}
+.plaque-back{
+  width:100%;max-width:880px;margin:0 auto;
+  display:grid;grid-template-columns:150px 1fr;gap:1.4rem;align-items:start;
+  background:linear-gradient(180deg,#f0e4c8,#e2d0a8);border:1px solid #8a6a3c;border-radius:3px;padding:1.4rem;
+  box-shadow:0 4px 16px rgba(70,48,22,0.22);
+}
+.crest{
+  aspect-ratio:4/5;border:1px solid #8a6a3c;border-radius:2px;
+  background:
+    repeating-linear-gradient(45deg,rgba(90,60,30,0.12) 0 1px,transparent 1px 5px),
+    radial-gradient(circle at 50% 40%,#e9d9b4,#c9b489);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:2.6rem;color:#5c4326;
+}
+.plaque-back .bk h4{font-family:'Playfair Display',serif;color:var(--wine);font-size:1.1rem;margin-bottom:0.5rem;}
+.plaque-back .bk .row{font-size:0.94rem;margin:0.4rem 0;}
+.plaque-back .seal{
+  display:inline-block;margin-top:0.6rem;padding:0.35rem 1.2rem;border:2px solid;border-radius:3px;
+  font-family:'Playfair Display',serif;letter-spacing:0.15em;font-size:1.45rem;
+}
+.plaque-back .hand{margin-top:0.7rem;font-size:0.92rem;color:var(--wine);font-style:italic;font-family:'Playfair Display',serif;}
+
+/* ===== 档案调阅室 ===== */
+.archive-room{
+  background:linear-gradient(180deg,rgba(255,250,238,0.85),rgba(226,212,186,0.7));
+  border:1px solid var(--line);border-radius:4px;padding:1.8rem;
+  box-shadow:0 3px 14px rgba(70,48,22,0.12);
+}
+.archive-room .chart-title{color:var(--sepia);}
+.drawer-tabs{display:flex;flex-wrap:wrap;gap:0.5rem;margin:1rem 0;}
+.drawer-tabs button{
+  padding:0.5rem 1.1rem;font-size:0.92rem;cursor:pointer;
+  background:#fbf4e4;border:1px solid var(--gold);border-radius:3px;color:var(--ink-soft);
+}
+.drawer-tabs button.active{background:var(--wine);color:var(--parchment);border-color:var(--wine);}
+
+.archive-stage{min-height:420px;}
+.arch-card{
+  background:linear-gradient(180deg,#f0e4c8,#e2d0a8);
+  border:1px solid #8a6a3c;border-radius:4px;padding:1.6rem;
+  display:grid;grid-template-columns:180px 1fr;gap:1.6rem;box-shadow:0 4px 16px rgba(70,48,22,0.18);
+}
+.arch-portrait{
+  aspect-ratio:3/4;border:1px solid #8a6a3c;border-radius:3px;
+  background:
+    repeating-linear-gradient(45deg,rgba(90,60,30,0.10) 0 1px,transparent 1px 4px),
+    radial-gradient(circle at 50% 35%,#efe2c6,#cdb894);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:2.4rem;color:#5c4326;
+}
+.arch-meta h3{font-family:'Playfair Display',serif;color:var(--ink);font-size:1.5rem;}
+.arch-no{font-size:0.82rem;color:var(--sepia);letter-spacing:0.12em;margin:0.3rem 0 1rem;}
+.arch-seal{
+  display:inline-block;background:#6b2f2f;color:#f0e4c8;padding:0.35rem 0.9rem;
+  border-radius:2px;font-size:0.88rem;letter-spacing:0.15em;margin-bottom:1rem;
+}
+.arch-options{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0.6rem;margin:1rem 0;}
+.arch-options button{
+  padding:0.7rem 0.9rem;font-family:inherit;font-size:0.98rem;cursor:pointer;
+  background:#fbf4e4;border:1px solid var(--gold);border-radius:3px;color:var(--ink);
+}
+.arch-options button.picked{background:var(--wine);color:var(--parchment);border-color:var(--wine);}
+.arch-note{font-size:0.9rem;color:var(--sepia);font-style:italic;}
+.arch-inner{display:grid;grid-template-columns:1fr 1.2fr;gap:1.4rem;}
+.arch-map{
+  border:1px solid #8a6a3c;border-radius:3px;min-height:220px;
+  background:
+    repeating-linear-gradient(45deg,rgba(120,90,50,0.08) 0 2px,transparent 2px 8px),
+    linear-gradient(180deg,#d8c49a,#c2a876);
+  position:relative;overflow:hidden;
+}
+.arch-map .route{position:absolute;left:12%;top:60%;width:76%;height:2px;background:var(--wine);transform-origin:left;animation:routeGrow 1.2s ease forwards;}
+.arch-map .plate-cap{position:absolute;left:10px;top:10px;font-size:0.72rem;letter-spacing:0.22em;color:#5c4326;}
+.arch-map .compass{position:absolute;right:12px;bottom:10px;font-size:1.2rem;color:#7a5c34;}
+.arch-map .route{border-radius:1px;}
+.arch-map svg{position:absolute;inset:0;width:100%;height:100%;}
+@keyframes routeGrow{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+.arch-record h4{font-family:'Playfair Display',serif;color:var(--wine);margin-bottom:0.6rem;}
+.arch-record .row{margin:0.5rem 0;font-size:0.94rem;}
+.arch-stamp{
+  margin-top:1rem;display:inline-block;padding:0.4rem 1rem;border:2px solid;border-radius:3px;
+  font-family:'Playfair Display',serif;letter-spacing:0.15em;
+}
+.stamp-gold{color:#8a6a1c;border-color:#8a6a1c;}
+.stamp-red{color:#6b2f2f;border-color:#6b2f2f;}
+.arch-replay{margin-top:1rem;padding:0.55rem 1.2rem;cursor:pointer;background:var(--wine);color:var(--parchment);border:1px solid var(--wine);border-radius:3px;font-family:inherit;}
+.arch-table{width:100%;border-collapse:collapse;margin-top:0.8rem;font-size:0.85rem;}
+.arch-table th,.arch-table td{border:1px solid #8a6a3c;padding:0.35rem 0.6rem;}
+.arch-table th{background:rgba(107,47,47,0.12);}
+
+@media (max-width:680px){
+  .script-title{font-size:2.3rem;}
+  h1{font-size:1.5rem;}
+  .text-block{padding:1.4rem;}
+  .type-grid{grid-template-columns:1fr;}
+  .arch-card,.arch-inner,.plaque-back{grid-template-columns:1fr;}
+  #map,#sankey,#bar,#testMap{height:380px;}
+  .plaque .pname{font-size:1.5rem;}
+  .plaque{min-width:0;width:100%;text-align:center;}
+  .plaque-back .crest{max-width:120px;margin:0 auto;}
+  .herald-desk{padding:1.2rem 1rem;}
+  #testMap{height:320px;}
+}
+</style>
+</head>
+<body>
+<div class="vignette"></div>
+<div class="container">
+
+  <!-- ============ 扉页 ============ -->
+  <header class="cover">
+    <div class="script-title">The Wandering Names</div>
+    <h1>姓氏的漫游</h1>
+    <p class="subtitle">欧洲家族名的地域标志与迁徙变迁 · 一组数据叙事</p>
+    <div class="ornament">❦ ❦ ❦</div>
+    <p class="epigraph">“名字是祖先留在我们身上的最后一道乡音。<br>当它越过边境，乡音便成了地图。”</p>
+  </header>
+
+  <!-- ============ 导读 ============ -->
+  <section class="text-block">
+    <h2><span class="script">Prologue</span>楔子：被携带的身份</h2>
+    <p class="dropcap">在欧洲，姓氏从来不止是一个称呼。它是一块被压缩的土地：有人的姓氏记下祖辈手中的铁锤与纺车，有人的姓氏刻着父亲的名字，有人的姓氏指向出生的林野、山丘与河岸，也有人的姓氏原是乡人随口赠予的绰号——红发、魁梧、新来者、自由人。十四至十七世纪，随着市镇兴起、人口登记渐成制度，这些零散的称呼渐渐凝固为世代相传的家族印记，把一方水土、一门手艺、一段血脉，都写进了字母与音节的序列里。</p>
+    <p>更耐人寻味的是，国界并未真正困住姓氏。从十九世纪乡村向工业城市的内迁，到二十世纪跨越大西洋的迁徙浪潮，再到当代欧盟内部自由流动下的人口往来，原本牢牢锚定故土的名字，被行囊、护照与车票带向远方。一个在伦敦街头被反复呼唤的 <em>Smith</em>，一个在慕尼黑工业区落户的 <em>Nowak</em>，一个在布宜诺斯艾利斯延续的 <em>Rossi</em>，都是同一段漫长迁徙史的切片。</p>
+    <p>这份数据叙事试图回答两个问题：其一，欧洲各地区的姓氏各自携带怎样的“地域密码”——后缀、词源与高频名字如何标记一国一族；其二，两百余年之间，这些名字又沿着怎样的路线移动、扩散、彼此渗透。地图、桑基流图与词源对比将作为我们的罗盘，而文字则负责讲述数字背后的人与土地。</p>
+  </section>
+
+  <!-- ============ 搜索 ============ -->
+  <section class="search-panel">
+    <h2><span class="script">Index</span>姓氏检索：输入名字，寻找它的故土</h2>
+    <p style="color:var(--sepia);margin-bottom:0.9rem;">在下方输入任意一个欧洲姓氏（如 Smith、Müller、Jovanović、Nowak、Silva、Ivanov），页面将匹配它最可能的起源国家、词源类型与含义解释。支持前缀、大小写与模糊匹配；除地图上展示的代表姓氏外，检索库另收录大量补充词条。</p>
+    <div class="search-box">
+      <input id="surnameInput" type="text" placeholder="输入欧洲姓氏，例如 García / Hansen / Popescu / Ivanov …">
+      <button id="searchBtn">寻 源</button>
+    </div>
+    <p class="search-stats" id="searchStats"></p>
+    <p class="search-hint">样本覆盖西欧、南欧、北欧、中东欧、东斯拉夫、巴尔干、波罗的海与阿尔卑斯地区；词条为教学可视化所用代表性收录，非全量姓氏统计。</p>
+    <div class="search-result" id="searchResult"></div>
+  </section>
+
+  <!-- ============ 地图 ============ -->
+  <section>
+    <div class="chart-wrap">
+      <div class="chart-title">地图 · <em>故土印记</em>：欧洲各国标志姓氏分布（点击国家查看代表姓氏）</div>
+      <div id="map"></div>
+      <p class="caption">地图聚焦欧亚大陆西部与中部；悬停可见国名，点击后下方卡片展开该国代表姓氏及其词源释义。</p>
+    </div>
+    <div class="card-grid" id="countryCards"></div>
+  </section>
+
+  <!-- ============ 时间轴 + 桑基 ============ -->
+  <section>
+    <div class="chart-wrap">
+      <div class="chart-title">迁徙流 · <em>两百年三幕</em>：1800 / 1900 / 2000 姓氏流动变迁</div>
+      <div class="timeline-bar" id="timelineBar">
+        <button data-era="1800" class="active">1800 · 乡土时代</button>
+        <button data-era="1900">1900 · 工业与远洋</button>
+        <button data-era="2000">2000 · 自由流动</button>
+      </div>
+      <div id="sankey"></div>
+      <div class="era-narrative" id="eraNarrative"></div>
+      <p class="caption">桑基图宽度代表姓氏随人口迁移的相对规模；节点与连线随时间轴切换，呈现三个历史阶段主流向的差异。</p>
+    </div>
+  </section>
+
+  <!-- ============ 词源对比 ============ -->
+  <section>
+    <div class="chart-wrap">
+      <div class="chart-title">词源对比 · <em>四类家族名</em>：职业 / 父名 / 地名 / 绰号在各区域的占比</div>
+      <div id="bar"></div>
+      <p class="caption">北欧父名后缀体系最盛，南欧地名与绰号姓比例较高，西欧职业姓因中世纪手工业发达而占优；中东欧与东斯拉夫则父名、地名与绰号交错并存。</p>
+    </div>
+  </section>
+
+  <!-- ============ 四类姓氏与命名规则 ============ -->
+  <section class="text-block">
+    <h2><span class="script">Naming</span>四类姓氏：名字从哪里来</h2>
+    <p>欧洲姓氏在凝固为家族印记之前，大多可以归入四种构造逻辑。它们并非彼此隔绝：一个 <em>Kowalski</em> 既从职业词干“铁匠”而来，又附着了地名化的 <em>-ski</em> 后缀；一个 <em>Jovanović</em> 既是父名派生，又拖着巴尔干式的小称尾缀。理解这四类词根与后缀规则，便掌握了读懂欧洲姓氏的基本语法。</p>
+    <div class="type-grid">
+      <div class="type-card">
+        <div class="tn">职业姓 Occupational</div>
+        <div class="te">以祖先的手艺与行当入名</div>
+        <p>铁匠、磨坊主、织工、裁缝、面包师、渔夫……手工业者的身份直接写进姓氏。代表：Smith（英）、Müller（德）、Kowalski（波）、Ferrari（意）、Kovács（匈）。</p>
+      </div>
+      <div class="type-card">
+        <div class="tn">父名姓 Patronymic</div>
+        <div class="te">以父亲或祖父之名加后缀派生</div>
+        <p>名字后加上“某某之子”的标记，后缀随语言圈层变化：英语 -son、北欧 -sson/-sen、斯拉夫 -ović/-ov、罗马尼亚 -escu、伊比利亚 -ez。代表：Andersson、Jovanović、Ivanov、Popescu、López。</p>
+      </div>
+      <div class="type-card">
+        <div class="tn">地名姓 Toponymic</div>
+        <div class="te">以出生地、居所与自然地貌入名</div>
+        <p>来自森林、河岸、山丘、橡树林、湖岸，或具体村镇之名。贵族时代常与领地称谓相连，后普及为普通家族姓。代表：Silva（葡，森林）、Dubois（法，林中人）、Mäkinen（芬，小丘）、Dąbrowski（波，橡树林）。</p>
+      </div>
+      <div class="type-card">
+        <div class="tn">绰号姓 Cognominal</div>
+        <div class="te">以外貌、性格、体态与特征入名</div>
+        <p>红发、高大、矮小、白发、新来者、自由人、机敏者……乡人随口赠予的绰号，往往比正式名字更先固化为姓氏。代表：Rossi（意，红发）、Nagy（匈，高大）、Nowak（波，新来者）、Kiss（匈，小个子）。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 交互一：迁徙压力测试 ============ -->
+  <section>
+    <div class="chart-wrap">
+      <div class="chart-title">交互 · <em>迁徙压力测试</em>：你能让一个姓氏走多远？</div>
+      <div class="test-controls">
+        <label>起源姓氏
+          <select id="testSurname"></select>
+        </label>
+        <div class="event-btns" id="testEvents"></div>
+      </div>
+      <div id="testMap"></div>
+      <div class="test-feedback" id="testFeedback"><span class="fb-hint">选择姓氏后，依次触发历史事件，观察分布点如何扩散、收缩或分裂。</span></div>
+      <p class="caption">事件节点对应工业化、姓氏立法、农奴解放与战后边界重划；分布点为教学示意，非真实人口密度统计。</p>
+    </div>
+  </section>
+
+  <!-- ============ 交互二：贵族标识鉴定所 ============ -->
+  <section>
+    <div class="chart-wrap herald-room">
+      <div class="chart-title">交互 · <em>贵族标识鉴定所</em>：这是真贵族标识，还是看起来像贵族的平民姓？</div>
+      <div class="herald-top">
+        <div class="herald-progress" id="heraldProgress"></div>
+        <div class="tip" style="font-size:0.88rem;color:var(--sepia);font-style:italic;">移动放大镜扫过铭牌，介词与词缀会微微发光。</div>
+      </div>
+      <div class="herald-desk" id="heraldDesk"></div>
+    </div>
+  </section>
+
+  <!-- ============ 交互三：档案调阅室 ============ -->
+  <section>
+    <div class="archive-room">
+      <div class="chart-title">交互 · <em>姓氏档案调阅室</em>：被改写的姓氏档案</div>
+      <div class="drawer-tabs" id="drawerTabs"></div>
+      <div class="archive-stage" id="archiveStage"></div>
+      <p class="caption">档案内页的地图附图与统计附表为教学示意数据；祖籍判断基于公开族谱与姓氏学常识，不构成精确家谱结论。</p>
+    </div>
+  </section>
+
+  <!-- ============ 后缀密码 ============ -->
+  <section class="text-block">
+    <h2><span class="script">Decoding</span>后缀：看不见的国别指纹</h2>
+    <p>把姓氏拆到最后几个字母，往往能听见它所属的语言圈层。斯堪的纳维亚的父名后缀是最鲜明的地域标记：丹麦、挪威多用 <em>-sen</em>，瑞典多用 <em>-sson</em>，字面意为“某某之子”，是维京时代以来父系命名传统在近代固化后的遗留。斯拉夫语区内，波兰、捷克的 <em>-ski</em> 常含“来自某地”之意，原本附着于贵族的领地称谓；塞尔维亚、克罗地亚、保加利亚的 <em>-ić / -ov</em> 则是父名小称后缀，密密麻麻地铺满巴尔干与东欧的电话簿。</p>
+    <p>罗马语族另有自己的节奏：葡萄牙与西班牙的地名姓常以地貌入名，<em>Silva</em>（森林）、<em>Costa</em>（河岸）便是其中代表；罗马尼亚的 <em>-escu</em> 后缀几乎是一国语言的听觉印章。希腊的 <em>-opoulos</em>、匈牙利的 <em>-i</em>、芬兰与波罗的海国家的 <em>-nen / -ņš</em>，各自在音节深处标明了出身。当这些后缀在异国街头被念出，听者即使不知姓氏全貌，也能隐约辨认出它翻山越岭来自何处。</p>
+    <div class="glossary" style="margin-top:1.6rem;">
+      <div class="gloss-item"><div class="sfx">-sson / -sen</div><p>斯堪的纳维亚父名后缀，“某某之子”。瑞典多见 -sson，丹麦、挪威多见 -sen，是北欧最典型的地域指纹。</p></div>
+      <div class="gloss-item"><div class="sfx">-ski / -cki / -dzki</div><p>波兰及斯拉夫地区的地名后缀，本义“来自某地”，中世纪常与贵族领地相连，后普及为普通家族姓；波兰约三成高频姓氏带此后缀。</p></div>
+      <div class="gloss-item"><div class="sfx">-ić / -ović</div><p>巴尔干与斯拉夫世界的父名小称后缀，见于塞尔维亚、克罗地亚、波斯尼亚等地，标记南斯拉夫文化圈。</p></div>
+      <div class="gloss-item"><div class="sfx">-ov / -ev / -in</div><p>东斯拉夫与保加利亚父名后缀，“某某之子”，如 Ivanov、Georgiev，广泛分布于俄罗斯、乌克兰、白俄罗斯及东欧。</p></div>
+      <div class="gloss-item"><div class="sfx">-escu</div><p>罗马尼亚父名后缀，由父名加小称词尾构成，是罗马尼亚姓名最具辨识度的音节特征。</p></div>
+      <div class="gloss-item"><div class="sfx">-nen / -ņš / -kas</div><p>芬兰、拉脱维亚、立陶宛等地的地名与指小后缀，附着于自然地貌或父名，是波罗的—芬兰语圈姓名的标志性结尾。</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 结语 ============ -->
+  <section class="text-block">
+    <h2><span class="script">Epilogue</span>尾声：名字在路上</h2>
+    <p class="dropcap">姓氏的历史，一半是定居的历史，一半是迁徙的历史。它先被土地、作坊、父名与相貌铸造出来，又在道路、港口与火车站之间被反复携带。工业革命把乡村姓氏送进城市，殖民与战争把它们送上另一块大陆，当代的人员往来则让边界愈加模糊：一个波兰姓氏落户鲁尔区，一个意大利姓氏扎根南美，一个爱尔兰姓氏在北美延续了三代。后缀依旧保留着故土的音节，读音却已染上新居地的腔调。</p>
+    <p>因此，当我们在地图上清点这些名字时，看见的不只是国别与词源，更是无数次离家与落地。家族名是祖先赠予的第一件行李，它随人远行，也替人记住来处——这或许正是数据之外，姓氏最动人的地方：它既是身份的锚，也是流动的证据。</p>
+  </section>
+
+  <div class="source">
+    <p><strong>数据与来源说明：</strong>本页为教学用途的数据新闻可视化，样本词条整理自 Onomaverse Global Surname Frequency（CC BY 4.0）、Forebears 姓氏地理库、维基百科欧洲高频姓氏公开条目，以及 Culture.pl《A Foreigner's Guide to Polish Surnames》一文所梳理的波兰姓氏分类与高频名单；档案调阅室中的名人案例改写记录整理自《档案.docx》所附移民姓氏档案，兼具公开族谱与姓氏学常识；迁徙规模与档案统计附表为基于历史人口流动叙事的示意性相对值，不构成严格人口统计结论。</p>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   数据：RAW 中 main 为地图展示代表姓氏，extra 为检索库补充词条
+   type: 职业 / 父名 / 地名 / 绰号 / 族群名 / 贵族名 / 称号
+============================================================ */
+const RAW = [
+/* ----- 西欧 ----- */
+{en:'United Kingdom', zh:'英国', region:'西欧', main:[
+  {name:'Smith', type:'职业', meaning:'铁匠，源自古英语 smið'},
+  {name:'Taylor', type:'职业', meaning:'裁缝，源自诺曼法语 tailleur'},
+  {name:'Walker', type:'职业', meaning:'漂洗工，踏布使织物致密的匠人'}],
+  extra:[
+  {name:'Williams', type:'父名', meaning:'William 之子'},
+  {name:'Brown', type:'绰号', meaning:'棕发或褐衣之人'},
+  {name:'Davies', type:'父名', meaning:'David 之子（威尔士）'},
+  {name:'Evans', type:'父名', meaning:'Evan 之子'},
+  {name:'Wilson', type:'父名', meaning:'William 之子'},
+  {name:'Thomas', type:'父名', meaning:'Tom 之子'},
+  {name:'Roberts', type:'父名', meaning:'Robert 之子'},
+  {name:'Wright', type:'职业', meaning:'工匠、木匠'},
+  {name:'Green', type:'地名', meaning:'居住于绿地者'},
+  {name:'Hall', type:'地名', meaning:'大厅宅院之人'},
+  {name:'Wood', type:'地名', meaning:'林地居民'},
+  {name:'Harris', type:'父名', meaning:'Harry 之子'},
+  {name:'Clarke', type:'职业', meaning:'抄写员、教士'},
+  {name:'Jackson', type:'父名', meaning:'Jack 之子'},
+  {name:'Turner', type:'职业', meaning:'车工、旋工'},
+  {name:'White', type:'绰号', meaning:'白发或白衣者'},
+  {name:'Hughes', type:'父名', meaning:'Hugh 之子'}]},
+
+{en:'Ireland', zh:'爱尔兰', region:'西欧', main:[
+  {name:'Murphy', type:'父名', meaning:'源自爱尔兰语 Mac Murchadha，“海斗士之子”'},
+  {name:"O'Brien", type:'父名', meaning:'Ó Briain，布莱恩家族后裔'},
+  {name:'Kelly', type:'绰号', meaning:'源自 ceallach，意为“白头发”或“好战者”'}],
+  extra:[
+  {name:"O'Sullivan", type:'父名', meaning:'Suileabháin 后裔'},
+  {name:'Walsh', type:'族群名', meaning:'威尔士来的外国人'},
+  {name:"O'Connor", type:'父名', meaning:'Conor 后裔'},
+  {name:'Byrne', type:'父名', meaning:'Byrne 部族'},
+  {name:'Ryan', type:'父名', meaning:'Rian 后裔'},
+  {name:"O'Neill", type:'父名', meaning:'Niall 后裔'},
+  {name:"O'Reilly", type:'父名', meaning:'Raghailligh 后裔'},
+  {name:'Doyle', type:'父名', meaning:'Dubhghaill 后裔'},
+  {name:'McCarthy', type:'父名', meaning:'Carrthach 之子'},
+  {name:'Gallagher', type:'父名', meaning:'Gallchobhair 后裔'},
+  {name:'Quinn', type:'父名', meaning:'Cuinn 后裔'},
+  {name:'Moore', type:'绰号', meaning:'黝黑者或高大者'},
+  {name:'McLaughlin', type:'父名', meaning:'Lochlainn 之子'},
+  {name:"O'Connell", type:'父名', meaning:'Conall 后裔'},
+  {name:'Kennedy', type:'父名', meaning:'Ceann Éide 后裔'},
+  {name:'Brady', type:'父名', meaning:'Bradagh 后裔'},
+  {name:'Campbell', type:'绰号', meaning:'弯曲的嘴（苏格兰—爱尔兰）'}]},
+
+{en:'France', zh:'法国', region:'西欧', main:[
+  {name:'Martin', type:'父名', meaning:'源自 Mars（战神）之名，法兰西第一大姓'},
+  {name:'Bernard', type:'绰号', meaning:'“勇敢如熊”，古日耳曼语构成'},
+  {name:'Dubois', type:'地名', meaning:'“林中人”，来自森林边的居所'}],
+  extra:[
+  {name:'Thomas', type:'父名', meaning:'Tom 之子'},
+  {name:'Robert', type:'父名', meaning:'Robert 之名'},
+  {name:'Petit', type:'绰号', meaning:'小个子'},
+  {name:'Richard', type:'父名', meaning:'强壮的统治者'},
+  {name:'Durand', type:'绰号', meaning:'坚韧不拔者'},
+  {name:'Leroy', type:'职业', meaning:'国王、贵族随从'},
+  {name:'Moreau', type:'绰号', meaning:'黝黑肤色者'},
+  {name:'Simon', type:'父名', meaning:'Simon 之名'},
+  {name:'Laurent', type:'地名', meaning:'月桂之地'},
+  {name:'Michel', type:'父名', meaning:'Michel 之名'},
+  {name:'David', type:'父名', meaning:'David 之名'},
+  {name:'Bertrand', type:'父名', meaning:'Bertrand 之名'},
+  {name:'Roux', type:'绰号', meaning:'红发者'},
+  {name:'Fournier', type:'职业', meaning:'烘面包者'},
+  {name:'Morel', type:'绰号', meaning:'黝黑者'},
+  {name:'Girard', type:'父名', meaning:'Gerard 之名'},
+  {name:'Lefebvre', type:'职业', meaning:'工匠、铁匠'}]},
+
+{en:'Germany', zh:'德国', region:'西欧', main:[
+  {name:'Müller', type:'职业', meaning:'磨坊主，德国最常见的职业姓'},
+  {name:'Schmidt', type:'职业', meaning:'铁匠，与英语 Smith 同源'},
+  {name:'Weber', type:'职业', meaning:'织工，中世纪纺织业工匠'}],
+  extra:[
+  {name:'Schneider', type:'职业', meaning:'裁缝'},
+  {name:'Fischer', type:'职业', meaning:'渔夫'},
+  {name:'Meyer', type:'职业', meaning:'庄园管家'},
+  {name:'Wagner', type:'职业', meaning:'造车工、马车匠'},
+  {name:'Schulz', type:'职业', meaning:'村长、警官'},
+  {name:'Becker', type:'职业', meaning:'面包师'},
+  {name:'Hoffmann', type:'职业', meaning:'农庄管事'},
+  {name:'Schäfer', type:'职业', meaning:'牧羊人'},
+  {name:'Koch', type:'职业', meaning:'厨师'},
+  {name:'Richter', type:'职业', meaning:'法官'},
+  {name:'Klein', type:'绰号', meaning:'小个子'},
+  {name:'Wolf', type:'绰号', meaning:'狼'},
+  {name:'Schröder', type:'职业', meaning:'鞣皮工'},
+  {name:'Neumann', type:'绰号', meaning:'新来者'},
+  {name:'Schwarz', type:'绰号', meaning:'黑发或深色衣着者'},
+  {name:'Zimmermann', type:'职业', meaning:'木匠'},
+  {name:'Braun', type:'绰号', meaning:'棕色头发者'}]},
+
+{en:'Austria', zh:'奥地利', region:'西欧', main:[
+  {name:'Gruber', type:'地名', meaning:'来自洼地、沟壑之地'},
+  {name:'Bauer', type:'职业', meaning:'农夫、庄园佃户'},
+  {name:'Huber', type:'职业', meaning:'拥有大庄园的农户'}],
+  extra:[
+  {name:'Wagner', type:'职业', meaning:'造车工'},
+  {name:'Steindl', type:'地名', meaning:'石头之地'},
+  {name:'Riedl', type:'地名', meaning:'新开垦地'},
+  {name:'Pichler', type:'地名', meaning:'小丘居民'},
+  {name:'Leitner', type:'地名', meaning:'山坡小径居民'},
+  {name:'Winkler', type:'地名', meaning:'弯曲处居民'},
+  {name:'Maier', type:'职业', meaning:'庄园管家'},
+  {name:'Hofer', type:'职业', meaning:'农庄农夫'},
+  {name:'Eder', type:'地名', meaning:'田边居民'},
+  {name:'Schwarz', type:'绰号', meaning:'黑发深色者'},
+  {name:'Berger', type:'地名', meaning:'山地居民'},
+  {name:'Krüger', type:'职业', meaning:'酒馆老板'},
+  {name:'Müller', type:'职业', meaning:'磨坊主'},
+  {name:'Schmid', type:'职业', meaning:'铁匠'}]},
+
+{en:'Netherlands', zh:'荷兰', region:'西欧', main:[
+  {name:'De Jong', type:'绰号', meaning:'“年轻者”，用以区分父子同名'},
+  {name:'Visser', type:'职业', meaning:'渔夫，低地国家傍海而生的写照'},
+  {name:'Bakker', type:'职业', meaning:'面包师'}],
+  extra:[
+  {name:'Janssen', type:'父名', meaning:'Jan 之子'},
+  {name:'van den Berg', type:'地名', meaning:'来自山丘'},
+  {name:'van Dijk', type:'地名', meaning:'堤坝附近居民'},
+  {name:'van der Meer', type:'地名', meaning:'湖边居民'},
+  {name:'de Vries', type:'族群名', meaning:'弗里斯兰人'},
+  {name:'Bouwman', type:'职业', meaning:'农夫、建筑工'},
+  {name:'Smit', type:'职业', meaning:'铁匠'},
+  {name:'Mulder', type:'职业', meaning:'磨坊主'},
+  {name:'Smits', type:'职业', meaning:'铁匠'},
+  {name:'de Boer', type:'职业', meaning:'农夫'},
+  {name:'Kok', type:'职业', meaning:'厨师'},
+  {name:'Vermeulen', type:'地名', meaning:'磨坊之地'},
+  {name:'Bos', type:'地名', meaning:'森林居民'},
+  {name:'Post', type:'职业', meaning:'信使'}]},
+
+{en:'Belgium', zh:'比利时', region:'西欧', main:[
+  {name:'Janssens', type:'父名', meaning:'Jean 之子，弗兰德地区高频父名姓'},
+  {name:'Peeters', type:'父名', meaning:'Peter 之子'},
+  {name:'Dubois', type:'地名', meaning:'“林中人”，瓦隆语区常见地名姓'}],
+  extra:[
+  {name:'Maes', type:'父名', meaning:'Thomas 之子'},
+  {name:'Jacobs', type:'父名', meaning:'Jacob 之子'},
+  {name:'Mertens', type:'父名', meaning:'Marten 之子'},
+  {name:'Willems', type:'父名', meaning:'Willem 之子'},
+  {name:'Claes', type:'父名', meaning:'Nicolaas 之子'},
+  {name:'Goethals', type:'绰号', meaning:'好走的人'},
+  {name:'Simon', type:'父名', meaning:'Simon 之名'},
+  {name:'Lambert', type:'父名', meaning:'Lambert 之名'},
+  {name:'Dupont', type:'地名', meaning:'石桥居民'},
+  {name:'Leroy', type:'职业', meaning:'国王随从'},
+  {name:'Declercq', type:'职业', meaning:'教士、抄写员'},
+  {name:'Pauwels', type:'父名', meaning:'Paulo 之子'},
+  {name:'Martin', type:'父名', meaning:'Martin 之名'}]},
+
+{en:'Switzerland', zh:'瑞士', region:'西欧', main:[
+  {name:'Müller', type:'职业', meaning:'磨坊主'},
+  {name:'Schmid', type:'职业', meaning:'铁匠'},
+  {name:'Keller', type:'职业', meaning:'酒窖管家'}],
+  extra:[
+  {name:'Meier', type:'职业', meaning:'庄园管家'},
+  {name:'Huber', type:'职业', meaning:'大庄园农户'},
+  {name:'Meyer', type:'职业', meaning:'庄园管家'},
+  {name:'Schneider', type:'职业', meaning:'裁缝'},
+  {name:'Wyss', type:'绰号', meaning:'白色'},
+  {name:'Steiner', type:'地名', meaning:'石头之地'},
+  {name:'Gerber', type:'职业', meaning:'鞣皮工'},
+  {name:'Rüegg', type:'父名', meaning:'Rügger 之名'},
+  {name:'Pfister', type:'职业', meaning:'面包师'},
+  {name:'Brunner', type:'地名', meaning:'泉水边居民'},
+  {name:'Vogel', type:'绰号', meaning:'鸟'},
+  {name:'Baumgartner', type:'地名', meaning:'果园园主'},
+  {name:'Fuchs', type:'绰号', meaning:'狐狸'},
+  {name:'Lang', type:'绰号', meaning:'高个子'}]},
+
+{en:'Luxembourg', zh:'卢森堡', region:'西欧', main:[
+  {name:'Muller', type:'职业', meaning:'磨坊主'},
+  {name:'Weber', type:'职业', meaning:'织工'},
+  {name:'Fischer', type:'职业', meaning:'渔夫'}],
+  extra:[
+  {name:'Schneider', type:'职业', meaning:'裁缝'},
+  {name:'Hansen', type:'父名', meaning:'Hans 之子'},
+  {name:'Becker', type:'职业', meaning:'面包师'},
+  {name:'Hoffmann', type:'职业', meaning:'农庄管事'},
+  {name:'Kieffer', type:'父名', meaning:'Kiefer 之名'},
+  {name:'Gretsch', type:'父名', meaning:'Gregor 之名'},
+  {name:'Thill', type:'父名', meaning:'Till 之子'},
+  {name:'Ruppert', type:'父名', meaning:'Robert 之名'},
+  {name:'Kohn', type:'父名', meaning:'Cohen 祭司后裔'},
+  {name:'Faber', type:'职业', meaning:'铁匠'},
+  {name:'Lentz', type:'父名', meaning:'Lenz 之子'},
+  {name:'Schumacher', type:'职业', meaning:'鞋匠'},
+  {name:'Metzler', type:'职业', meaning:'面包师'},
+  {name:'Steffen', type:'父名', meaning:'Stefan 之子'}]},
+
+/* ----- 南欧 ----- */
+{en:'Italy', zh:'意大利', region:'南欧', main:[
+  {name:'Rossi', type:'绰号', meaning:'“红头发的人”，意大利第一大姓'},
+  {name:'Russo', type:'绰号', meaning:'“红须、红发”，南部变体'},
+  {name:'Ferrari', type:'职业', meaning:'铁匠、马蹄匠，与 ferrum（铁）同源'}],
+  extra:[
+  {name:'Romano', type:'地名', meaning:'来自罗马'},
+  {name:'Esposito', type:'父名', meaning:'弃婴寄养之家出身'},
+  {name:'Bianchi', type:'绰号', meaning:'白发白衣者'},
+  {name:'Colombo', type:'绰号', meaning:'鸽子 / 出生即弃婴'},
+  {name:'Ricci', type:'绰号', meaning:'卷发者'},
+  {name:'Marino', type:'地名', meaning:'海边居民'},
+  {name:'Greco', type:'族群名', meaning:'希腊人'},
+  {name:'Conti', type:'贵族名', meaning:'伯爵家族'},
+  {name:'De Luca', type:'父名', meaning:'Luca 之子'},
+  {name:'Mancini', type:'绰号', meaning:'左撇子'},
+  {name:'Costa', type:'地名', meaning:'坡岸居民'},
+  {name:'Giordano', type:'父名', meaning:'Jordan 之名'},
+  {name:'Rizzo', type:'绰号', meaning:'卷发者'},
+  {name:'Lombardi', type:'地名', meaning:'伦巴第人'},
+  {name:'Moretti', type:'绰号', meaning:'黝黑者'},
+  {name:'Barone', type:'贵族名', meaning:'男爵'}]},
+
+{en:'Spain', zh:'西班牙', region:'南欧', main:[
+  {name:'García', type:'父名', meaning:'源自古巴斯克语，伊比利亚半岛经典姓氏'},
+  {name:'López', type:'父名', meaning:'Lope 之子'},
+  {name:'Martínez', type:'父名', meaning:'Martín 之子'}],
+  extra:[
+  {name:'González', type:'父名', meaning:'Gonzalo 之子'},
+  {name:'Rodríguez', type:'父名', meaning:'Rodrigo 之子'},
+  {name:'Fernández', type:'父名', meaning:'Fernando 之子'},
+  {name:'Sánchez', type:'父名', meaning:'Sancho 之子'},
+  {name:'Pérez', type:'父名', meaning:'Pero 之子'},
+  {name:'Gómez', type:'父名', meaning:'Gome 之子'},
+  {name:'Martín', type:'父名', meaning:'Martín 之名'},
+  {name:'Ruiz', type:'父名', meaning:'Ruy 之子'},
+  {name:'Hernández', type:'父名', meaning:'Hernando 之子'},
+  {name:'Jiménez', type:'父名', meaning:'Jimeno 之子'},
+  {name:'Torres', type:'地名', meaning:'塔楼居民'},
+  {name:'Navarro', type:'族群名', meaning:'纳瓦拉人'},
+  {name:'Domínguez', type:'父名', meaning:'Domingo 之子'},
+  {name:'Guerrero', type:'职业', meaning:'武士'},
+  {name:'Alonso', type:'父名', meaning:'Alonso 之名'},
+  {name:'Castro', type:'地名', meaning:'堡垒居民'}]},
+
+{en:'Portugal', zh:'葡萄牙', region:'南欧', main:[
+  {name:'Silva', type:'地名', meaning:'森林、荒野之地'},
+  {name:'Santos', type:'绰号', meaning:'“圣徒”，与宗教命名传统相关'},
+  {name:'Costa', type:'地名', meaning:'河岸、坡岸之人'}],
+  extra:[
+  {name:'Pereira', type:'地名', meaning:'梨树之地'},
+  {name:'Oliveira', type:'地名', meaning:'橄榄树之地'},
+  {name:'Ferreira', type:'职业', meaning:'铁匠'},
+  {name:'Rodrigues', type:'父名', meaning:'Rodrigo 之子'},
+  {name:'Martins', type:'父名', meaning:'Martim 之子'},
+  {name:'Fernandes', type:'父名', meaning:'Fernando 之子'},
+  {name:'Gonçalves', type:'父名', meaning:'Gonçalo 之子'},
+  {name:'Almeida', type:'地名', meaning:'高地居民'},
+  {name:'Lopes', type:'父名', meaning:'Lopo 之子'},
+  {name:'Carneiro', type:'绰号', meaning:'小羊'},
+  {name:'Soares', type:'父名', meaning:'Soeiro 之子'},
+  {name:'Ribeiro', type:'地名', meaning:'小溪边居民'},
+  {name:'Pinto', type:'绰号', meaning:'染匠 / 斑点'},
+  {name:'Teixeira', type:'地名', meaning:'柿树之地'},
+  {name:'Araújo', type:'地名', meaning:'桤木之地'},
+  {name:'Barros', type:'地名', meaning:'泥滩居民'}]},
+
+{en:'Greece', zh:'希腊', region:'南欧', main:[
+  {name:'Papadopoulos', type:'父名', meaning:'“神父之子”，希腊最具代表性的姓氏之一'},
+  {name:'Georgiou', type:'父名', meaning:'Georgios 之子'},
+  {name:'Konstantinou', type:'父名', meaning:'Konstantinos 之子'}],
+  extra:[
+  {name:'Ioannou', type:'父名', meaning:'Ioannis 之子'},
+  {name:'Nikolaou', type:'父名', meaning:'Nikolaos 之子'},
+  {name:'Dimitriou', type:'父名', meaning:'Dimitrios 之子'},
+  {name:'Papageorgiou', type:'父名', meaning:'神父与 Georgios'},
+  {name:'Antoniou', type:'父名', meaning:'Antonios 之子'},
+  {name:'Makris', type:'绰号', meaning:'长'},
+  {name:'Pappas', type:'职业', meaning:'神父'},
+  {name:'Vasilopoulos', type:'父名', meaning:'Vasilis 之子'},
+  {name:'Economou', type:'职业', meaning:'管家'},
+  {name:'Laskaridis', type:'父名', meaning:'Laskaris 之子'},
+  {name:'Stavrou', type:'父名', meaning:'Stavros 之子'},
+  {name:'Christodoulou', type:'父名', meaning:'Christodoulos 之子'},
+  {name:'Athanasiou', type:'父名', meaning:'Athanasios 之子'},
+  {name:'Panagiotou', type:'父名', meaning:'Panagiotis 之子'},
+  {name:'Katsaros', type:'绰号', meaning:'卷毛'}]},
+
+/* ----- 北欧 ----- */
+{en:'Sweden', zh:'瑞典', region:'北欧', main:[
+  {name:'Andersson', type:'父名', meaning:'Anders 之子，-sson 后缀'},
+  {name:'Karlsson', type:'父名', meaning:'Karl 之子'},
+  {name:'Nilsson', type:'父名', meaning:'Nils 之子'}],
+  extra:[
+  {name:'Johansson', type:'父名', meaning:'Johan 之子'},
+  {name:'Eriksson', type:'父名', meaning:'Erik 之子'},
+  {name:'Olofsson', type:'父名', meaning:'Olof 之子'},
+  {name:'Lindberg', type:'地名', meaning:'山毛榉山'},
+  {name:'Lindqvist', type:'地名', meaning:'山毛榉枝'},
+  {name:'Berg', type:'地名', meaning:'山地'},
+  {name:'Dahlberg', type:'地名', meaning:'谷山'},
+  {name:'Svensson', type:'父名', meaning:'Sven 之子'},
+  {name:'Gustavsson', type:'父名', meaning:'Gustav 之子'},
+  {name:'Mattsson', type:'父名', meaning:'Mattias 之子'},
+  {name:'Lindström', type:'地名', meaning:'山毛榉溪流'},
+  {name:'Jansson', type:'父名', meaning:'Jan 之子'},
+  {name:'Lundberg', type:'地名', meaning:'林地山'},
+  {name:'Håkansson', type:'父名', meaning:'Håkan 之子'}]},
+
+{en:'Norway', zh:'挪威', region:'北欧', main:[
+  {name:'Hansen', type:'父名', meaning:'Hans 之子，-sen 后缀'},
+  {name:'Olsen', type:'父名', meaning:'Ole 之子'},
+  {name:'Johansen', type:'父名', meaning:'Johan 之子'}],
+  extra:[
+  {name:'Larsen', type:'父名', meaning:'Lars 之子'},
+  {name:'Andersen', type:'父名', meaning:'Anders 之子'},
+  {name:'Kristiansen', type:'父名', meaning:'Kristian 之子'},
+  {name:'Jensen', type:'父名', meaning:'Jens 之子'},
+  {name:'Karlsen', type:'父名', meaning:'Karl 之子'},
+  {name:'Berg', type:'地名', meaning:'山地'},
+  {name:'Haugen', type:'地名', meaning:'小山丘'},
+  {name:'Solberg', type:'地名', meaning:'日照山'},
+  {name:'Myhre', type:'地名', meaning:'高地'},
+  {name:'Aas', type:'地名', meaning:'山脊'},
+  {name:'Knudsen', type:'父名', meaning:'Knud 之子'},
+  {name:'Thomsen', type:'父名', meaning:'Thomas 之子'},
+  {name:'Engen', type:'地名', meaning:'草地'},
+  {name:'Eikrem', type:'地名', meaning:'橡树之地'}]},
+
+{en:'Denmark', zh:'丹麦', region:'北欧', main:[
+  {name:'Jensen', type:'父名', meaning:'Jens 之子，丹麦第一大姓'},
+  {name:'Nielsen', type:'父名', meaning:'Niels 之子'},
+  {name:'Hansen', type:'父名', meaning:'Hans 之子'}],
+  extra:[
+  {name:'Andersen', type:'父名', meaning:'Anders 之子'},
+  {name:'Christiansen', type:'父名', meaning:'Christian 之子'},
+  {name:'Larsen', type:'父名', meaning:'Lars 之子'},
+  {name:'Sørensen', type:'父名', meaning:'Søren 之子'},
+  {name:'Rasmussen', type:'父名', meaning:'Rasmus 之子'},
+  {name:'Jørgensen', type:'父名', meaning:'Jørgen 之子'},
+  {name:'Petersen', type:'父名', meaning:'Peter 之子'},
+  {name:'Madsen', type:'父名', meaning:'Mads 之子'},
+  {name:'Olsen', type:'父名', meaning:'Ole 之子'},
+  {name:'Thomsen', type:'父名', meaning:'Thomas 之子'},
+  {name:'Christensen', type:'父名', meaning:'Christen 之子'},
+  {name:'Mikkelsen', type:'父名', meaning:'Mikkel 之子'},
+  {name:'Bjerre', type:'地名', meaning:'山脊'},
+  {name:'Kjær', type:'地名', meaning:'田畴'}]},
+
+{en:'Finland', zh:'芬兰', region:'北欧', main:[
+  {name:'Virtanen', type:'地名', meaning:'溪流之人，-nen 后缀'},
+  {name:'Mäkinen', type:'地名', meaning:'小丘之上的人家'},
+  {name:'Nieminen', type:'地名', meaning:'沙洲、岬角之地'}],
+  extra:[
+  {name:'Korhonen', type:'绰号', meaning:'驼背者'},
+  {name:'Laine', type:'地名', meaning:'波浪'},
+  {name:'Heikkinen', type:'父名', meaning:'Heikki 之子'},
+  {name:'Koskinen', type:'地名', meaning:'急流之地'},
+  {name:'Järvinen', type:'地名', meaning:'湖边居民'},
+  {name:'Lehtonen', type:'地名', meaning:'林地居民'},
+  {name:'Saarinen', type:'地名', meaning:'岛屿居民'},
+  {name:'Salonen', type:'地名', meaning:'谷地居民'},
+  {name:'Ranta', type:'地名', meaning:'岸畔'},
+  {name:'Hämäläinen', type:'族群名', meaning:'哈梅人'},
+  {name:'Lahtinen', type:'地名', meaning:'海湾居民'},
+  {name:'Nurmi', type:'地名', meaning:'草甸'},
+  {name:'Aalto', type:'地名', meaning:'波浪'}]},
+
+{en:'Iceland', zh:'冰岛', region:'北欧', main:[
+  {name:'Jónsson', type:'父名', meaning:'Jón 之子'},
+  {name:'Sigurðsson', type:'父名', meaning:'Sigurður 之子'},
+  {name:'Guðmundsson', type:'父名', meaning:'Guðmundur 之子'}],
+  extra:[
+  {name:'Eyjólfsson', type:'父名', meaning:'Eyjólfur 之子'},
+  {name:'Þórsson', type:'父名', meaning:'Þórir 之子'},
+  {name:'Benediktsson', type:'父名', meaning:'Benedikt 之子'},
+  {name:'Sveinsson', type:'父名', meaning:'Sveinn 之子'},
+  {name:'Ólafsson', type:'父名', meaning:'Ólafur 之子'},
+  {name:'Magnússon', type:'父名', meaning:'Magnús 之子'},
+  {name:'Hjálmarsson', type:'父名', meaning:'Hjálmar 之子'},
+  {name:'Kristjánsson', type:'父名', meaning:'Kristján 之子'},
+  {name:'Jóhannsson', type:'父名', meaning:'Jóhann 之子'},
+  {name:'Einarsson', type:'父名', meaning:'Einar 之子'},
+  {name:'Pétursson', type:'父名', meaning:'Pétur 之子'},
+  {name:'Björnsson', type:'父名', meaning:'Björn 之子'},
+  {name:'Harðarson', type:'父名', meaning:'Hörður 之子'},
+  {name:'Stefánsson', type:'父名', meaning:'Stefán 之子'},
+  {name:'Grímsson', type:'父名', meaning:'Grímur 之子'}]},
+
+/* ----- 中东欧 / 东欧 ----- */
+{en:'Poland', zh:'波兰', region:'中东欧', main:[
+  {name:'Nowak', type:'绰号', meaning:'“新来者”，波兰第一大姓'},
+  {name:'Kowalski', type:'职业', meaning:'铁匠，-ski 地名化后缀'},
+  {name:'Wiśniewski', type:'地名', meaning:'来自李树林之地'}],
+  extra:[
+  {name:'Wójcik', type:'职业', meaning:'牧羊人、守门人'},
+  {name:'Kowalczyk', type:'职业', meaning:'铁匠之子'},
+  {name:'Kamiński', type:'地名', meaning:'石楠丛之地'},
+  {name:'Lewandowski', type:'地名', meaning:'熏衣草地'},
+  {name:'Dąbrowski', type:'地名', meaning:'橡树林'},
+  {name:'Zieliński', type:'地名', meaning:'绿草地'},
+  {name:'Szymański', type:'父名', meaning:'Szymon 之子'},
+  {name:'Piotrowicz', type:'父名', meaning:'Piotr 之子，-wicz 后缀'},
+  {name:'Mickiewicz', type:'父名', meaning:'Mit’ka 之子，源自 Dymitr'},
+  {name:'Sienkiewicz', type:'父名', meaning:'Sien’ka 之子，源自 Szymon'},
+  {name:'Krawczyk', type:'职业', meaning:'裁缝'},
+  {name:'Szewczyk', type:'职业', meaning:'鞋匠'},
+  {name:'Kaczmarek', type:'职业', meaning:'旅店主人'},
+  {name:'Cieślak', type:'职业', meaning:'木匠'},
+  {name:'Bednarz', type:'职业', meaning:'箍桶匠'},
+  {name:'Woźniak', type:'职业', meaning:'管家、车夫'},
+  {name:'Głowacz', type:'绰号', meaning:'大头之人'},
+  {name:'Bystroń', type:'绰号', meaning:'机敏者'},
+  {name:'Białas', type:'绰号', meaning:'白发者'},
+  {name:'Skowroński', type:'地名', meaning:'云雀之地'},
+  {name:'Rybiński', type:'地名', meaning:'鱼塘之地'},
+  {name:'Kaczmarski', type:'职业', meaning:'旅店相关匠人'},
+  {name:'Kowalewski', type:'职业', meaning:'铁匠'},
+  {name:'Jankowski', type:'父名', meaning:'Jan 之子'},
+  {name:'Wojciechowski', type:'父名', meaning:'Wojciech 之子'},
+  {name:'Michalski', type:'父名', meaning:'Michał 之子'},
+  {name:'Pawłowski', type:'父名', meaning:'Paweł 之子'},
+  {name:'Jakubowski', type:'父名', meaning:'Jakub 之子'},
+  {name:'Pietrzak', type:'父名', meaning:'Piotr 小称'},
+  {name:'Staszczyk', type:'父名', meaning:'Stanisław 之子'},
+  {name:'Mackiewicz', type:'父名', meaning:'Mat’ka 之子，源自 Mateusz'},
+  {name:'Iwaszkiewicz', type:'父名', meaning:'Ivashko 之子，源自 Ivan'},
+  {name:'Wańkowicz', type:'父名', meaning:'Van’ka 之子，源自 Ivan'},
+  {name:'Paszkiewicz', type:'父名', meaning:'Paszek 之子'},
+  {name:'Waszkiewicz', type:'父名', meaning:'Washko 之子'},
+  {name:'Kościuszko', type:'父名', meaning:'Kośba 之子'},
+  {name:'Moniuszko', type:'父名', meaning:'Monia 之子'},
+  {name:'Radziwiłł', type:'贵族名', meaning:'立陶宛—波兰贵族家族'},
+  {name:'Sapieha', type:'贵族名', meaning:'鲁塞尼亚—波兰贵族家族'},
+  {name:'Chmielewski', type:'地名', meaning:'蛇麻之地'},
+  {name:'Grabowski', type:'地名', meaning:'椴树林'},
+  {name:'Zając', type:'绰号', meaning:'野兔'},
+  {name:'Wilk', type:'绰号', meaning:'狼'},
+  {name:'Kania', type:'绰号', meaning:'鸢'}]},
+
+{en:'Czech Republic', zh:'捷克', region:'中东欧', main:[
+  {name:'Novák', type:'绰号', meaning:'“新来者”，与波兰 Nowak 同源'},
+  {name:'Svoboda', type:'绰号', meaning:'“自由人”，指非农奴身份'},
+  {name:'Novotný', type:'绰号', meaning:'“新来者”的另一变体'}],
+  extra:[
+  {name:'Dvořák', type:'地名', meaning:'农庄宅院之人'},
+  {name:'Černý', type:'绰号', meaning:'黑发或深色者'},
+  {name:'Procházka', type:'绰号', meaning:'漫游者'},
+  {name:'Pešek', type:'父名', meaning:'Petr 小称'},
+  {name:'Kovář', type:'职业', meaning:'铁匠'},
+  {name:'Krejčí', type:'职业', meaning:'裁缝'},
+  {name:'Horák', type:'地名', meaning:'山地居民'},
+  {name:'Pokorný', type:'绰号', meaning:'谦恭者'},
+  {name:'Málek', type:'绰号', meaning:'小个子'},
+  {name:'Beneš', type:'父名', meaning:'Benš 之子'},
+  {name:'Havel', type:'绰号', meaning:'枭'},
+  {name:'Jelinek', type:'绰号', meaning:'小鹿'},
+  {name:'Vávra', type:'职业', meaning:'织工'},
+  {name:'Polák', type:'族群名', meaning:'波兰人'},
+  {name:'Sýkora', type:'绰号', meaning:'山雀'},
+  {name:'Beránek', type:'绰号', meaning:'小羊'},
+  {name:'Vlček', type:'绰号', meaning:'小狼'}]},
+
+{en:'Slovakia', zh:'斯洛伐克', region:'中东欧', main:[
+  {name:'Slovák', type:'族群名', meaning:'斯洛伐克人'},
+  {name:'Horváth', type:'地名', meaning:'克罗地亚人'},
+  {name:'Kováč', type:'职业', meaning:'铁匠'}],
+  extra:[
+  {name:'Nagy', type:'绰号', meaning:'高大者'},
+  {name:'Varga', type:'职业', meaning:'皮匠'},
+  {name:'Tóth', type:'族群名', meaning:'斯洛伐克人'},
+  {name:'Szabo', type:'职业', meaning:'裁缝'},
+  {name:'Molnár', type:'职业', meaning:'磨坊主'},
+  {name:'Juhász', type:'职业', meaning:'牧人'},
+  {name:'Baláž', type:'父名', meaning:'Blažej 之子'},
+  {name:'Hudák', type:'绰号', meaning:'音乐爱好者'},
+  {name:'Krajči', type:'职业', meaning:'裁缝'},
+  {name:'Papp', type:'职业', meaning:'神父'},
+  {name:'Ondruš', type:'父名', meaning:'Ondrej 之子'},
+  {name:'Kollár', type:'职业', meaning:'箍桶匠'},
+  {name:'Mikuláš', type:'父名', meaning:'Mikuláš 之名'},
+  {name:'Farkaš', type:'绰号', meaning:'狼'},
+  {name:'Štefánik', type:'父名', meaning:'Štefan 之子'},
+  {name:'Pavlík', type:'父名', meaning:'Pavel 小称'},
+  {name:'Holý', type:'绰号', meaning:'秃头'}]},
+
+{en:'Hungary', zh:'匈牙利', region:'中东欧', main:[
+  {name:'Nagy', type:'绰号', meaning:'“高大者”，匈牙利第一大姓'},
+  {name:'Kovács', type:'职业', meaning:'铁匠'},
+  {name:'Tóth', type:'族群名', meaning:'斯洛伐克人'}],
+  extra:[
+  {name:'Szabó', type:'职业', meaning:'裁缝'},
+  {name:'Varga', type:'职业', meaning:'皮匠'},
+  {name:'Kiss', type:'绰号', meaning:'小个子'},
+  {name:'Molnár', type:'职业', meaning:'磨坊主'},
+  {name:'Németh', type:'族群名', meaning:'德国人'},
+  {name:'Balázs', type:'父名', meaning:'Blažej 之子'},
+  {name:'Horváth', type:'地名', meaning:'克罗地亚人'},
+  {name:'Farkas', type:'绰号', meaning:'狼'},
+  {name:'Juhász', type:'职业', meaning:'牧人'},
+  {name:'Kis', type:'绰号', meaning:'小'},
+  {name:'Szilágyi', type:'地名', meaning:'玻璃之地'},
+  {name:'Biró', type:'职业', meaning:'法官'},
+  {name:'Bognár', type:'职业', meaning:'箍桶匠'},
+  {name:'Pap', type:'职业', meaning:'神父'},
+  {name:'Lakatos', type:'职业', meaning:'锁匠'},
+  {name:'Révész', type:'职业', meaning:'渡夫'},
+  {name:'Oláh', type:'族群名', meaning:'罗马尼亚人'},
+  {name:'Katona', type:'职业', meaning:'士兵'},
+  {name:'Soós', type:'绰号', meaning:'盐'}]},
+
+{en:'Romania', zh:'罗马尼亚', region:'中东欧', main:[
+  {name:'Popescu', type:'父名', meaning:'“神父之子”，-escu 后缀'},
+  {name:'Ionescu', type:'父名', meaning:'Ion 之子'},
+  {name:'Stănescu', type:'父名', meaning:'Stan 之子'}],
+  extra:[
+  {name:'Dimitrescu', type:'父名', meaning:'Dumitru 之子'},
+  {name:'Georgescu', type:'父名', meaning:'Gheorghe 之子'},
+  {name:'Vasile', type:'父名', meaning:'Vasile 之名'},
+  {name:'Mănescu', type:'父名', meaning:'Manole 之子'},
+  {name:'Petrescu', type:'父名', meaning:'Petru 之子'},
+  {name:'Constantin', type:'父名', meaning:'Constantin 之名'},
+  {name:'Radu', type:'父名', meaning:'Radu 之名'},
+  {name:'Dumitru', type:'父名', meaning:'Dumitru 之名'},
+  {name:'Ciobanu', type:'职业', meaning:'牧羊人'},
+  {name:'Munteanu', type:'地名', meaning:'山地居民'},
+  {name:'Marin', type:'父名', meaning:'Marin 之名'},
+  {name:'Toma', type:'父名', meaning:'Toma 之名'},
+  {name:'Popa', type:'职业', meaning:'神父'},
+  {name:'Gheorghiu', type:'父名', meaning:'Gheorghe 之子'},
+  {name:'Stoica', type:'绰号', meaning:'刚毅者'},
+  {name:'Iliescu', type:'父名', meaning:'Ilie 之子'},
+  {name:'Neagu', type:'绰号', meaning:'黑色'},
+  {name:'Oprea', type:'父名', meaning:'Oprescu 之子'},
+  {name:'Florea', type:'父名', meaning:'Florin 之子'}]},
+
+/* ----- 东斯拉夫 ----- */
+{en:'Russia', zh:'俄罗斯', region:'东斯拉夫', main:[
+  {name:'Ivanov', type:'父名', meaning:'Ivan 之子，-ov 后缀'},
+  {name:'Kuznetsov', type:'职业', meaning:'铁匠之子'},
+  {name:'Smirnov', type:'绰号', meaning:'安静、温顺之人'}],
+  extra:[
+  {name:'Petrov', type:'父名', meaning:'Petr 之子'},
+  {name:'Sidorov', type:'父名', meaning:'Sidor 之子'},
+  {name:'Popov', type:'父名', meaning:'神父之子'},
+  {name:'Vasiliev', type:'父名', meaning:'Vasily 之子'},
+  {name:'Sokolov', type:'绰号', meaning:'猎鹰'},
+  {name:'Lebedev', type:'绰号', meaning:'天鹅'},
+  {name:'Kozlov', type:'绰号', meaning:'公山羊'},
+  {name:'Novikov', type:'地名', meaning:'新来者'},
+  {name:'Morozov', type:'绰号', meaning:'霜、严寒'},
+  {name:'Volkov', type:'绰号', meaning:'狼'},
+  {name:'Solovyov', type:'绰号', meaning:'夜莺'},
+  {name:'Zakharov', type:'父名', meaning:'Zakhar 之子'},
+  {name:'Vasilyev', type:'父名', meaning:'Vasily 之子'},
+  {name:'Egorov', type:'父名', meaning:'Yegor 之子'},
+  {name:'Nikitin', type:'父名', meaning:'Nikita 之子'},
+  {name:'Frolov', type:'父名', meaning:'Frol 之子'},
+  {name:'Matveev', type:'父名', meaning:'Matvey 之子'},
+  {name:'Antonov', type:'父名', meaning:'Anton 之子'},
+  {name:'Fedorov', type:'父名', meaning:'Fyodor 之子'},
+  {name:'Komarov', type:'绰号', meaning:'蚊子'}]},
+
+{en:'Ukraine', zh:'乌克兰', region:'东斯拉夫', main:[
+  {name:'Shevchenko', type:'职业', meaning:'鞋匠、织工之子'},
+  {name:'Kovalenko', type:'职业', meaning:'铁匠之子'},
+  {name:'Bondarenko', type:'职业', meaning:'箍桶匠之子'}],
+  extra:[
+  {name:'Tkachenko', type:'职业', meaning:'织工之子'},
+  {name:'Melnyk', type:'职业', meaning:'磨坊主'},
+  {name:'Kovalchuk', type:'职业', meaning:'铁匠'},
+  {name:'Romanenko', type:'父名', meaning:'Roman 之子'},
+  {name:'Savchenko', type:'绰号', meaning:'机敏者'},
+  {name:'Marchenko', type:'父名', meaning:'Marko 之子'},
+  {name:'Boyko', type:'绰号', meaning:'活泼者'},
+  {name:'Litvin', type:'族群名', meaning:'立陶宛人'},
+  {name:'Hrytsenko', type:'父名', meaning:'Hryhoriy 之子'},
+  {name:'Kravchenko', type:'职业', meaning:'裁缝'},
+  {name:'Oliynyk', type:'职业', meaning:'榨油工'},
+  {name:'Moroz', type:'绰号', meaning:'严寒'},
+  {name:'Lysenko', type:'绰号', meaning:'秃发者'},
+  {name:'Didukh', type:'绰号', meaning:'祖父'},
+  {name:'Symonenko', type:'父名', meaning:'Simon 之子'},
+  {name:'Tymoshenko', type:'父名', meaning:'Tymofiy 之子'},
+  {name:'Fedoruk', type:'父名', meaning:'Fedir 之子'},
+  {name:'Hnatyuk', type:'父名', meaning:'Hnat 之子'},
+  {name:'Klymenko', type:'父名', meaning:'Klym 之子'},
+  {name:'Pavlenko', type:'父名', meaning:'Pavlo 之子'}]},
+
+{en:'Belarus', zh:'白俄罗斯', region:'东斯拉夫', main:[
+  {name:'Novik', type:'绰号', meaning:'新来者'},
+  {name:'Kovalchuk', type:'职业', meaning:'铁匠'},
+  {name:'Mitskevich', type:'父名', meaning:'Mit’ka 之子，源自 Dymitr'}],
+  extra:[
+  {name:'Hanchar', type:'职业', meaning:'陶工'},
+  {name:'Baranau', type:'父名', meaning:'Baran 之子'},
+  {name:'Sakharuk', type:'父名', meaning:'Sakhar 之子'},
+  {name:'Yarmolovich', type:'父名', meaning:'Yarmola 之子'},
+  {name:'Vasilkovich', type:'父名', meaning:'Vasily 之子'},
+  {name:'Radzivil', type:'贵族名', meaning:'立陶宛—白俄罗斯贵族家族'},
+  {name:'Sapieha', type:'贵族名', meaning:'鲁塞尼亚贵族家族'},
+  {name:'Lukashuk', type:'父名', meaning:'Lukash 之子'},
+  {name:'Hryb', type:'绰号', meaning:'蘑菇'},
+  {name:'Kozak', type:'族群名', meaning:'哥萨克'},
+  {name:'Stashkevich', type:'父名', meaning:'Stashko 之子'},
+  {name:'Mironchuk', type:'父名', meaning:'Miron 之子'},
+  {name:'Danilovich', type:'父名', meaning:'Danila 之子'},
+  {name:'Yurkevich', type:'父名', meaning:'Yurko 之子'},
+  {name:'Piatrovič', type:'父名', meaning:'Petro 之子'},
+  {name:'Kavaliou', type:'职业', meaning:'铁匠'}]},
+
+/* ----- 巴尔干 ----- */
+{en:'Croatia', zh:'克罗地亚', region:'巴尔干', main:[
+  {name:'Horvat', type:'地名', meaning:'“克罗地亚人”，以族群名入姓'},
+  {name:'Kovačević', type:'职业', meaning:'铁匠之子，-ović 后缀'},
+  {name:'Marković', type:'父名', meaning:'Marko 之子'}],
+  extra:[
+  {name:'Novak', type:'绰号', meaning:'新来者'},
+  {name:'Babić', type:'父名', meaning:'Baba 之子'},
+  {name:'Marić', type:'父名', meaning:'Maro 之子'},
+  {name:'Pavlović', type:'父名', meaning:'Pavo 之子'},
+  {name:'Jurić', type:'父名', meaning:'Juraj 之子'},
+  {name:'Matošević', type:'父名', meaning:'Matej 之子'},
+  {name:'Vlahović', type:'族群名', meaning:'瓦拉几人'},
+  {name:'Bošnjak', type:'族群名', meaning:'波斯尼亚人'},
+  {name:'Knez', type:'贵族名', meaning:'公爵'},
+  {name:'Crnković', type:'绰号', meaning:'黑发者'},
+  {name:'Tomić', type:'父名', meaning:'Toma 之子'},
+  {name:'Šarić', type:'绰号', meaning:'花色者'},
+  {name:'Dujmović', type:'父名', meaning:'Duje 之子'},
+  {name:'Grgić', type:'父名', meaning:'Grgur 之子'},
+  {name:'Iveković', type:'父名', meaning:'Ive 之子'},
+  {name:'Perić', type:'父名', meaning:'Pero 之子'}]},
+
+{en:'Republic of Serbia', zh:'塞尔维亚', region:'巴尔干', main:[
+  {name:'Jovanović', type:'父名', meaning:'Jovan 之子'},
+  {name:'Petrović', type:'父名', meaning:'Petar 之子'},
+  {name:'Nikolić', type:'父名', meaning:'Nikola 之子'}],
+  extra:[
+  {name:'Marković', type:'父名', meaning:'Marko 之子'},
+  {name:'Stefanović', type:'父名', meaning:'Stefan 之子'},
+  {name:'Đorđević', type:'父名', meaning:'Đorđe 之子'},
+  {name:'Ilić', type:'父名', meaning:'Ilija 之子'},
+  {name:'Stanković', type:'父名', meaning:'Stanko 之子'},
+  {name:'Radović', type:'父名', meaning:'Radoš 之子'},
+  {name:'Kovačević', type:'职业', meaning:'铁匠之子'},
+  {name:'Popović', type:'父名', meaning:'神父之子'},
+  {name:'Bogdanović', type:'父名', meaning:'Bogdan 之子'},
+  {name:'Lazarević', type:'父名', meaning:'Lazar 之子'},
+  {name:'Milošević', type:'父名', meaning:'Miloš 之子'},
+  {name:'Marić', type:'父名', meaning:'Mario 之子'},
+  {name:'Savić', type:'父名', meaning:'Sava 之子'},
+  {name:'Trajković', type:'父名', meaning:'Trajko 之子'},
+  {name:'Vučić', type:'父名', meaning:'Vuk 之子'},
+  {name:'Tasić', type:'父名', meaning:'Tasa 之子'},
+  {name:'Božić', type:'父名', meaning:'Božidar 之子'}]},
+
+{en:'Bosnia and Herzegovina', zh:'波黑', region:'巴尔干', main:[
+  {name:'Hodžić', type:'职业', meaning:'伊玛目、向导'},
+  {name:'Kovačević', type:'职业', meaning:'铁匠之子'},
+  {name:'Begović', type:'父名', meaning:'领主 Beg 之子'}],
+  extra:[
+  {name:'Mehmedović', type:'父名', meaning:'Mehmed 之子'},
+  {name:'Delić', type:'父名', meaning:'Delija 之子'},
+  {name:'Arnautović', type:'族群名', meaning:'阿尔巴尼亚人后裔'},
+  {name:'Hadžić', type:'称号', meaning:'朝圣者后裔'},
+  {name:'Salihović', type:'父名', meaning:'Salih 之子'},
+  {name:'Zukić', type:'父名', meaning:'Zukro 之子'},
+  {name:'Kurić', type:'父名', meaning:'Kurto 之子'},
+  {name:'Pirić', type:'父名', meaning:'Pirro 之子'},
+  {name:'Šehović', type:'父名', meaning:'Šehid 之子'},
+  {name:'Rizvanović', type:'父名', meaning:'Rizvan 之子'},
+  {name:'Smajić', type:'父名', meaning:'Smajo 之子'},
+  {name:'Tahić', type:'父名', meaning:'Tahir 之子'},
+  {name:'Alić', type:'父名', meaning:'Alija 之子'},
+  {name:'Gavrankapetanović', type:'贵族名', meaning:'Kapetan 家族'}]},
+
+{en:'Bulgaria', zh:'保加利亚', region:'巴尔干', main:[
+  {name:'Ivanov', type:'父名', meaning:'Ivan 之子'},
+  {name:'Georgiev', type:'父名', meaning:'Georgi 之子'},
+  {name:'Dimitrov', type:'父名', meaning:'Dimitar 之子'}],
+  extra:[
+  {name:'Petrov', type:'父名', meaning:'Petar 之子'},
+  {name:'Nikolov', type:'父名', meaning:'Nikola 之子'},
+  {name:'Hristov', type:'父名', meaning:'Hristo 之子'},
+  {name:'Stoyanov', type:'父名', meaning:'Stoyan 之子'},
+  {name:'Todorov', type:'父名', meaning:'Todor 之子'},
+  {name:'Krastev', type:'绰号', meaning:'美丽者'},
+  {name:'Vasilev', type:'父名', meaning:'Vasil 之子'},
+  {name:'Popov', type:'父名', meaning:'神父之子'},
+  {name:'Tanev', type:'父名', meaning:'Tanyo 之子'},
+  {name:'Mitev', type:'父名', meaning:'Mito 之子'},
+  {name:'Angelov', type:'父名', meaning:'Angel 之子'},
+  {name:'Atanasov', type:'父名', meaning:'Atanas 之子'},
+  {name:'Yordanov', type:'父名', meaning:'Yordan 之子'},
+  {name:'Bozhilov', type:'父名', meaning:'Bozhil 之子'},
+  {name:'Gavrilov', type:'父名', meaning:'Gavril 之子'}]},
+
+{en:'Macedonia', zh:'北马其顿', region:'巴尔干', main:[
+  {name:'Ivanov', type:'父名', meaning:'Ivan 之子'},
+  {name:'Petrov', type:'父名', meaning:'Petar 之子'},
+  {name:'Stojanovski', type:'父名', meaning:'Stojan 之子，-ovski 后缀'}],
+  extra:[
+  {name:'Nikolovski', type:'父名', meaning:'Nikola 之子'},
+  {name:'Jovanovski', type:'父名', meaning:'Jovan 之子'},
+  {name:'Dimitrov', type:'父名', meaning:'Dimitar 之子'},
+  {name:'Trajkovski', type:'父名', meaning:'Trajko 之子'},
+  {name:'Ristovski', type:'父名', meaning:'Risto 之子'},
+  {name:'Gjorgjevski', type:'父名', meaning:'Gjorge 之子'},
+  {name:'Krstevski', type:'父名', meaning:'Krste 之子'},
+  {name:'Popovski', type:'父名', meaning:'神父之子'},
+  {name:'Filipovski', type:'父名', meaning:'Filip 之子'},
+  {name:'Kostovski', type:'父名', meaning:'Kosta 之子'},
+  {name:'Naumovski', type:'父名', meaning:'Naum 之子'},
+  {name:'Mitevski', type:'父名', meaning:'Mite 之子'},
+  {name:'Donevski', type:'父名', meaning:'Doncho 之子'},
+  {name:'Georgiev', type:'父名', meaning:'Georgi 之子'},
+  {name:'Tanevski', type:'父名', meaning:'Tane 之子'}]},
+
+{en:'Albania', zh:'阿尔巴尼亚', region:'巴尔干', main:[
+  {name:'Hoxha', type:'职业', meaning:'伊玛目、宗教导师'},
+  {name:'Berisha', type:'父名', meaning:'Beris 之子'},
+  {name:'Gjoka', type:'父名', meaning:'Gjokë 之子'}],
+  extra:[
+  {name:'Zogu', type:'绰号', meaning:'鸟'},
+  {name:'Basha', type:'父名', meaning:'Bashak 之子'},
+  {name:'Leka', type:'父名', meaning:'Lekë 之子'},
+  {name:'Prifti', type:'职业', meaning:'神父'},
+  {name:'Krasniqi', type:'地名', meaning:'Krasniqe 部落'},
+  {name:'Dervishi', type:'称号', meaning:'托钵僧'},
+  {name:'Sadiku', type:'父名', meaning:'Sadik 之子'},
+  {name:'Tahiri', type:'父名', meaning:'Tahir 之子'},
+  {name:'Shala', type:'地名', meaning:'Shalë 部落'},
+  {name:'Meta', type:'父名', meaning:'Meta 之名'},
+  {name:'Koçi', type:'父名', meaning:'Koço 之子'},
+  {name:'Gjoni', type:'父名', meaning:'Gjon 之子'},
+  {name:'Marku', type:'父名', meaning:'Mark 之子'},
+  {name:'Nika', type:'父名', meaning:'Nikollë 之子'},
+  {name:'Duka', type:'父名', meaning:'Dukë 之子'},
+  {name:'Luli', type:'绰号', meaning:'花'},
+  {name:'Zyberi', type:'父名', meaning:'Zyber 之子'}]},
+
+{en:'Slovenia', zh:'斯洛文尼亚', region:'巴尔干', main:[
+  {name:'Novak', type:'绰号', meaning:'新来者'},
+  {name:'Horvat', type:'地名', meaning:'克罗地亚人'},
+  {name:'Kovačič', type:'职业', meaning:'铁匠之子'}],
+  extra:[
+  {name:'Krajnc', type:'地名', meaning:'边境之人'},
+  {name:'Zupančič', type:'父名', meaning:'镇长之子'},
+  {name:'Mlakar', type:'地名', meaning:'浅滩居民'},
+  {name:'Kos', type:'绰号', meaning:'黑鸟'},
+  {name:'Vidmar', type:'父名', meaning:'Vid 之子'},
+  {name:'Božič', type:'父名', meaning:'Božo 之子'},
+  {name:'Rupnik', type:'绰号', meaning:'根茎'},
+  {name:'Lah', type:'族群名', meaning:'拉赫人'},
+  {name:'Podgornik', type:'地名', meaning:'山下居民'},
+  {name:'Jereb', type:'绰号', meaning:'燕'},
+  {name:'Kralj', type:'贵族名', meaning:'国王'},
+  {name:'Zajc', type:'绰号', meaning:'野兔'},
+  {name:'Medved', type:'绰号', meaning:'熊'},
+  {name:'Pogačar', type:'职业', meaning:'面包师'},
+  {name:'Trstenjak', type:'地名', meaning:'芦苇地'},
+  {name:'Stekar', type:'职业', meaning:'剪毛工'},
+  {name:'Hribar', type:'地名', meaning:'山丘居民'}]},
+
+/* ----- 波罗的海 ----- */
+{en:'Lithuania', zh:'立陶宛', region:'波罗的海', main:[
+  {name:'Kazlauskas', type:'父名', meaning:'Kazys 之子，-kas 后缀'},
+  {name:'Jankauskas', type:'父名', meaning:'Janas 之子'},
+  {name:'Petrauskas', type:'父名', meaning:'Petras 之子'}],
+  extra:[
+  {name:'Antanavičius', type:'父名', meaning:'Antanas 之子'},
+  {name:'Urbonas', type:'父名', meaning:'Urbonas 之名'},
+  {name:'Vaitkus', type:'父名', meaning:'Vaitkus 之名'},
+  {name:'Žukauskas', type:'父名', meaning:'Žukas 之子'},
+  {name:'Butkus', type:'父名', meaning:'Butkus 之名'},
+  {name:'Paulauskas', type:'父名', meaning:'Paulius 之子'},
+  {name:'Rimkus', type:'父名', meaning:'Rimke 之子'},
+  {name:'Savickas', type:'父名', meaning:'Savickas 之名'},
+  {name:'Petraitis', type:'父名', meaning:'Petras 小称'},
+  {name:'Jasaitis', type:'父名', meaning:'Jasys 之子'},
+  {name:'Lukauskas', type:'父名', meaning:'Lukas 之子'},
+  {name:'Baranauskas', type:'父名', meaning:'Baronas 之子'},
+  {name:'Kvedaras', type:'职业', meaning:'鞣皮工'},
+  {name:'Mikalauskas', type:'父名', meaning:'Mikalojus 之子'},
+  {name:'Adomaitis', type:'父名', meaning:'Adomas 之子'}]},
+
+{en:'Latvia', zh:'拉脱维亚', region:'波罗的海', main:[
+  {name:'Bērziņš', type:'地名', meaning:'桦树林，-ņš 后缀'},
+  {name:'Kalniņš', type:'地名', meaning:'小山'},
+  {name:'Ozoliņš', type:'地名', meaning:'橡树'}],
+  extra:[
+  {name:'Liepiņš', type:'地名', meaning:'菩提树林'},
+  {name:'Jansons', type:'父名', meaning:'Janis 之子'},
+  {name:'Krūmiņš', type:'地名', meaning:'灌木丛'},
+  {name:'Pētersons', type:'父名', meaning:'Petr 之子'},
+  {name:'Vītols', type:'地名', meaning:'柳树'},
+  {name:'Sproģis', type:'地名', meaning:'灌木丛'},
+  {name:'Āboliņš', type:'绰号', meaning:'三叶草'},
+  {name:'Zariņš', type:'地名', meaning:'小枝'},
+  {name:'Eglītis', type:'地名', meaning:'小枞树'},
+  {name:'Krauklis', type:'绰号', meaning:'乌鸦'},
+  {name:'Ozols', type:'地名', meaning:'橡树'},
+  {name:'Liepa', type:'地名', meaning:'菩提树'},
+  {name:'Jaunbergs', type:'地名', meaning:'新山'},
+  {name:'Balodis', type:'绰号', meaning:'鸽子'},
+  {name:'Lācis', type:'绰号', meaning:'熊'}]},
+
+{en:'Estonia', zh:'爱沙尼亚', region:'波罗的海', main:[
+  {name:'Tamm', type:'地名', meaning:'橡树'},
+  {name:'Saar', type:'地名', meaning:'岛屿'},
+  {name:'Mägi', type:'地名', meaning:'山丘'}],
+  extra:[
+  {name:'Kask', type:'地名', meaning:'桦树'},
+  {name:'Ilves', type:'绰号', meaning:'猞猁'},
+  {name:'Pärn', type:'地名', meaning:'菩提树'},
+  {name:'Sepp', type:'职业', meaning:'铁匠'},
+  {name:'Kukk', type:'绰号', meaning:'公鸡'},
+  {name:'Oja', type:'地名', meaning:'溪流'},
+  {name:'Vaher', type:'地名', meaning:'枫树'},
+  {name:'Roos', type:'绰号', meaning:'玫瑰'},
+  {name:'Liiv', type:'地名', meaning:'沙地'},
+  {name:'Kivi', type:'地名', meaning:'石头'},
+  {name:'Puu', type:'地名', meaning:'树'},
+  {name:'Männik', type:'地名', meaning:'松林'},
+  {name:'Aas', type:'地名', meaning:'草地'},
+  {name:'Ratas', type:'职业', meaning:'车轮'},
+  {name:'Lumi', type:'绰号', meaning:'雪'}]}
+];
+
+/* ================= 派生展示国家与检索库 ================= */
+const COUNTRIES = RAW.map(c=>({en:c.en, zh:c.zh, region:c.region, surnames:c.main}));
+
+const SEARCH_INDEX = [];
+RAW.forEach(c=>{
+  c.main.forEach(s=>SEARCH_INDEX.push({name:s.name, zh:c.zh, region:c.region, type:s.type, meaning:s.meaning}));
+  c.extra.forEach(s=>SEARCH_INDEX.push({name:s.name, zh:c.zh, region:c.region, type:s.type, meaning:s.meaning}));
+});
+const countryCount = COUNTRIES.length;
+const surnameCount = SEARCH_INDEX.length;
+document.getElementById('searchStats').textContent =
+  `检索库收录 ${countryCount} 个国家 / 地区，共 ${surnameCount} 个姓氏词条。`;
+
+/* ================= 地图 ================= */
+const mapChart = echarts.init(document.getElementById('map'));
+const mapData = COUNTRIES.map(c=>({name:c.en, value:{zh:c.zh, region:c.region, surnames:c.surnames}}));
+
+fetch('https://fastly.jsdelivr.net/gh/johan/world.geo.json@master/countries.geo.json')
+  .then(r=>r.json())
+  .then(geo=>{
+    echarts.registerMap('world', geo);
+    mapChart.setOption({
+      tooltip:{trigger:'item', formatter:p=>{
+        if(!p.data||!p.data.value) return p.name;
+        const d=p.data.value;
+        const first=d.surnames.map(s=>s.name).join('、');
+        return `<strong>${d.zh}</strong>（${d.region}）<br>代表姓氏：${first}`;
+      }},
+      visualMap:{show:false, min:0, max:1, inRange:{color:['#d9c69e','#a67c3d']}},
+      series:[{
+        type:'map', map:'world', roam:true,
+        center:[18,52], zoom:1.55,
+        layoutCenter:['50%','50%'], layoutSize:'115%',
+        itemStyle:{borderColor:'#8a6a3c', borderWidth:0.6, areaColor:'#e2d4ba'},
+        emphasis:{itemStyle:{areaColor:'#a67c3d'}, label:{color:'#2a1f18'}},
+        data:mapData
+      }]
+    });
+    mapChart.on('click', p=>{
+      if(p.data&&p.data.value) renderCards([p.data.value]);
+    });
+    window.MAP_READY = true;
+    if(typeof window.onMapReady === 'function') window.onMapReady();
+  })
+  .catch(()=>{
+    document.getElementById('map').innerHTML='<div style="padding:2rem;color:#6f553f;text-align:center;">地图数据加载失败，请检查网络后刷新。</div>';
+  });
+
+/* 卡片渲染 */
+const cardsEl=document.getElementById('countryCards');
+function renderCards(list){
+  cardsEl.innerHTML='';
+  list.forEach(c=>{
+    const div=document.createElement('div');
+    div.className='surname-card';
+    div.innerHTML=`<div class="region">${c.region}</div>
+      <div class="country">${c.zh}</div>
+      <ul>${c.surnames.map(s=>`<li><span class="nm">${s.name}</span> <span class="ty">· ${s.type}</span><br><span class="ty">${s.meaning}</span></li>`).join('')}</ul>`;
+    cardsEl.appendChild(div);
+  });
+}
+renderCards(COUNTRIES.slice(0,6));
+
+/* ================= 桑基时间轴 ================= */
+const ERA_DATA = {
+  '1800': {
+    narrative:'十九世纪初，姓氏仍主要随乡土与教区流转。流动半径狭小：农民由乡村迁入邻近市镇，手艺人家在河谷与盆地之间短距离迁移，跨王国的远距离迁徙只限于商人、仆役与流民。桑基流图上的连线短而细，名字几乎不越过语言与国界的高墙。',
+    nodes:['英国','法国','德国','波兰','巴尔干','北欧','俄国','西欧市镇','东欧市镇'],
+    links:[
+      {source:'英国',target:'西欧市镇',value:18},
+      {source:'法国',target:'西欧市镇',value:16},
+      {source:'德国',target:'西欧市镇',value:14},
+      {source:'波兰',target:'东欧市镇',value:15},
+      {source:'巴尔干',target:'东欧市镇',value:12},
+      {source:'北欧',target:'东欧市镇',value:8},
+      {source:'俄国',target:'东欧市镇',value:10}
+    ]
+  },
+  '1900': {
+    narrative:'十九世纪末至二十世纪初，工业化与远洋航线重塑了姓氏的去向。乡村人口涌入曼彻斯特、鲁尔、里尔等工业中心；同时，跨海邮轮把大量欧洲姓氏带往北美、南美与澳洲。流向图第一次出现长距离连线，欧洲内地与新大陆之间的血脉自此连成网络。',
+    nodes:['英国','德国','意大利','爱尔兰','波兰','北欧','俄国','美国','加拿大','澳大利亚','阿根廷'],
+    links:[
+      {source:'英国',target:'美国',value:30},
+      {source:'英国',target:'澳大利亚',value:18},
+      {source:'爱尔兰',target:'美国',value:26},
+      {source:'德国',target:'美国',value:24},
+      {source:'德国',target:'加拿大',value:12},
+      {source:'意大利',target:'阿根廷',value:20},
+      {source:'意大利',target:'美国',value:16},
+      {source:'波兰',target:'美国',value:18},
+      {source:'北欧',target:'美国',value:10},
+      {source:'俄国',target:'美国',value:14}
+    ]
+  },
+  '2000': {
+    narrative:'当代，欧盟内部自由流动与全球劳务市场让姓氏的去向更加稠密。东欧居民向西德、英伦与北欧流动，南欧姓氏在北欧与中欧城市落户，跨洲移民则延续上世纪的网络。连线彼此交织，单一国别的姓氏分布愈发开放——后缀仍在，边界却淡了。',
+    nodes:['波兰','克罗地亚','罗马尼亚','乌克兰','意大利','希腊','俄罗斯','德国','英国','瑞典','奥地利','北美','澳大利亚'],
+    links:[
+      {source:'波兰',target:'德国',value:26},
+      {source:'波兰',target:'英国',value:18},
+      {source:'克罗地亚',target:'德国',value:16},
+      {source:'罗马尼亚',target:'德国',value:14},
+      {source:'罗马尼亚',target:'英国',value:10},
+      {source:'乌克兰',target:'德国',value:12},
+      {source:'意大利',target:'瑞典',value:8},
+      {source:'希腊',target:'奥地利',value:7},
+      {source:'俄罗斯',target:'德国',value:9},
+      {source:'意大利',target:'北美',value:12},
+      {source:'德国',target:'澳大利亚',value:9},
+      {source:'英国',target:'澳大利亚',value:11}
+    ]
+  }
+};
+
+const sankeyChart=echarts.init(document.getElementById('sankey'));
+const eraNarrative=document.getElementById('eraNarrative');
+function renderEra(era){
+  const d=ERA_DATA[era];
+  eraNarrative.textContent=d.narrative;
+  sankeyChart.setOption({
+    tooltip:{trigger:'item'},
+    color:['#6b2f2f','#a67c3d','#6f553f','#4a3826','#c9a35e'],
+    series:[{
+      type:'sankey', left:'6%', right:'10%', top:'6%', bottom:'6%',
+      nodeWidth:18, nodeGap:14,
+      label:{fontFamily:'Noto Serif SC, serif', color:'#2a1f18'},
+      lineStyle:{color:'source', curveness:0.45, opacity:0.7},
+      data:d.nodes.map(n=>({name:n})),
+      links:d.links
+    }]
+  }, true);
+}
+renderEra('1800');
+document.getElementById('timelineBar').addEventListener('click', e=>{
+  const btn=e.target.closest('button'); if(!btn) return;
+  document.querySelectorAll('#timelineBar button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderEra(btn.dataset.era);
+});
+
+/* ================= 词源柱状图 ================= */
+const barChart=echarts.init(document.getElementById('bar'));
+barChart.setOption({
+  tooltip:{trigger:'axis', axisPointer:{type:'shadow'}},
+  legend:{data:['职业姓','父名姓','地名姓','绰号姓'], textStyle:{color:'#4a3826'}},
+  grid:{left:'3%',right:'4%',bottom:'3%',containLabel:true},
+  xAxis:{type:'category', data:['西欧','南欧','北欧','中东欧','东斯拉夫','巴尔干'], axisLabel:{color:'#4a3826'}},
+  yAxis:{type:'value', name:'占比 %', axisLabel:{color:'#4a3826'}},
+  color:['#6b2f2f','#a67c3d','#8a6a3c','#6f553f'],
+  series:[
+    {name:'职业姓', type:'bar', data:[32,24,14,22,18,20]},
+    {name:'父名姓', type:'bar', data:[21,18,56,30,44,42]},
+    {name:'地名姓', type:'bar', data:[28,35,19,26,20,18]},
+    {name:'绰号姓', type:'bar', data:[19,23,11,22,18,20]}
+  ]
+});
+
+/* ================= 搜索 ================= */
+const input=document.getElementById('surnameInput');
+const resultEl=document.getElementById('searchResult');
+function doSearch(){
+  const q=input.value.trim().toLowerCase();
+  if(!q){resultEl.innerHTML='<div class="not-found">请先输入一个姓氏。</div>';return;}
+  const hits=SEARCH_INDEX.filter(x=>x.name.toLowerCase().includes(q));
+  if(hits.length===0){
+    resultEl.innerHTML=`<div class="not-found">检索库中未找到与 “${input.value}” 匹配的姓氏；可尝试 Smith、Müller、Nowak、García、Jovanović、Ivanov 等词条。</div>`;
+    return;
+  }
+  resultEl.innerHTML=hits.slice(0,8).map(h=>`
+    <div class="result-card">
+      <strong>${h.name}</strong>
+      <div class="meta">起源：${h.zh}（${h.region}） · 词源类型：${h.type}</div>
+      <div class="meaning">${h.meaning}</div>
+    </div>`).join('') +
+    (hits.length>8?`<div class="not-found">另有 ${hits.length-8} 个相近词条，可输入更完整的姓氏名以缩小范围。</div>`:'');
+}
+document.getElementById('searchBtn').addEventListener('click', doSearch);
+input.addEventListener('keydown', e=>{if(e.key==='Enter') doSearch();});
+
+/* ================= 交互一：迁徙压力测试 ================= */
+const TEST_CASES = [
+  {name:'Smith', origin:'英国', geo:[-0.13,51.51], center:[-1.4,53.0], zoom:6.2,
+   cities:[[-2.24,53.48,'曼彻斯特'],[-1.90,52.48,'伯明翰'],[-2.59,51.45,'布里斯托尔']],
+   neighbor:[[1.10,49.44,'法国·诺曼底']], port:[[-2.98,53.41,'利物浦港']],
+   abroad:[[-74.01,40.71,'纽约'],[151.21,-33.87,'悉尼'],[-79.38,43.65,'多伦多']]},
+  {name:'Ivanov', origin:'俄罗斯', geo:[37.62,55.75], center:[33,54.5], zoom:3.6,
+   cities:[[30.52,50.45,'基辅'],[27.56,53.90,'明斯克'],[49.12,55.79,'喀山']],
+   neighbor:[[21.01,52.23,'波兰·华沙']], port:[[30.31,59.94,'圣彼得堡港']],
+   abroad:[[-74.01,40.71,'纽约'],[-87.63,41.88,'芝加哥']]},
+  {name:'Schmidt', origin:'德国', geo:[11.0,50.5], center:[11,51], zoom:4.2,
+   cities:[[12.37,51.34,'莱比锡'],[11.58,48.14,'慕尼黑'],[7.01,51.45,'鲁尔区']],
+   neighbor:[[16.37,48.21,'奥地利·维也纳']], port:[[9.99,53.55,'汉堡港']],
+   abroad:[[-74.01,40.71,'纽约'],[-87.91,43.04,'密尔沃基']]},
+  {name:'Rossi', origin:'意大利', geo:[11.5,44.0], center:[11.5,44], zoom:4.0,
+   cities:[[9.19,45.46,'米兰'],[11.34,44.49,'博洛尼亚'],[14.27,40.85,'那不勒斯']],
+   neighbor:[[4.83,45.76,'法国·里昂']], port:[[8.93,44.41,'热那亚港']],
+   abroad:[[-58.38,-34.60,'布宜诺斯艾利斯'],[-74.01,40.71,'纽约']]},
+  {name:'Nowak', origin:'波兰', geo:[19.94,52.23], center:[18,51.8], zoom:4.4,
+   cities:[[17.03,51.11,'弗罗茨瓦夫'],[19.94,50.06,'克拉科夫'],[16.93,52.41,'波兹南']],
+   neighbor:[[13.40,52.52,'德国·柏林']], port:[[18.65,54.35,'格但斯克港']],
+   abroad:[[-87.63,41.88,'芝加哥'],[-74.01,40.71,'纽约']]},
+  {name:'Hansen', origin:'挪威', geo:[10.75,59.91], center:[8.8,60.2], zoom:4.4,
+   cities:[[10.40,63.43,'特隆赫姆'],[10.20,59.74,'德拉门'],[5.73,58.97,'斯塔万格']],
+   neighbor:[[12.57,55.68,'丹麦·哥本哈根']], port:[[5.32,60.39,'卑尔根港']],
+   abroad:[[-93.27,44.98,'明尼阿波利斯'],[-87.63,41.88,'芝加哥']]},
+  {name:'Silva', origin:'葡萄牙', geo:[-9.14,38.72], center:[-7.2,39.6], zoom:4.8,
+   cities:[[-8.61,41.15,'波尔图'],[-7.93,37.02,'法鲁'],[-8.43,40.21,'科英布拉']],
+   neighbor:[[-3.70,40.42,'西班牙·马德里']], port:[[-9.14,38.72,'里斯本港']],
+   abroad:[[-43.17,-22.91,'里约热内卢'],[-46.63,-23.55,'圣保罗']]}
+];
+const TEST_EVENTS = [
+  {key:'ind', label:'工业革命', fact:'工业革命（18 世纪末—19 世纪中）：乡村人口向曼彻斯特、鲁尔、里尔等工业市镇集中，同一姓氏在距祖籍数百公里外的城市名册中重新出现。'},
+  {key:'law', label:'拿破仑姓氏法令 1811', fact:'1811 年拿破仑法典在法国及征服区推行固定家族姓氏，登记制度把姓氏连带记录推向邻国边境城镇，姓氏开始以文书形式越界。'},
+  {key:'serf', label:'农奴解放 1861', fact:'1861 年俄国废除农奴制，获释农民以父名、绰号与地貌词登记固定姓氏，并沿铁路与港口城市迁移，形成新的分布点。'},
+  {key:'war', label:'战争与边界重划', fact:'两次世界大战与中东欧边界重划迫使大量家族渡海，姓氏经利物浦、汉堡、热那亚、里斯本等港口进入北美、南美与澳洲，形成跨洋离散点。'}
+];
+const testChart=echarts.init(document.getElementById('testMap'));
+const testSurnameSel=document.getElementById('testSurname');
+const testEventsEl=document.getElementById('testEvents');
+const testFeedback=document.getElementById('testFeedback');
+let testCase=TEST_CASES[0], testStage=0;
+
+TEST_CASES.forEach((c,i)=>{
+  const o=document.createElement('option'); o.value=i; o.textContent=`${c.name} · ${c.origin}`; testSurnameSel.appendChild(o);
+});
+TEST_EVENTS.forEach((e,i)=>{
+  const b=document.createElement('button'); b.textContent=e.label; b.dataset.i=i;
+  b.addEventListener('click',()=>runEvent(i)); testEventsEl.appendChild(b);
+});
+function pts(list, color, size, show, posCycle){
+  const positions=['right','left','top','bottom'];
+  return {name:'', type:'scatter', coordinateSystem:'geo',
+    data:list.map((p,i)=>({value:[p[0],p[1]], label:p[2], showLabel:show!==false, lpos:(typeof posCycle==='function'?posCycle(i,p):(posCycle||positions[i%4]))})),
+    symbolSize:size, itemStyle:{color, opacity:0.92, borderColor:'#fbf4e4', borderWidth:1},
+    label:{show:true, formatter:p=>p.data.showLabel===false?'':p.data.label, position:p=>p.data.lpos, distance:9, fontSize:10,
+      color:'#4a3826', backgroundColor:'rgba(251,244,228,0.78)', padding:[1,2], borderRadius:2},
+    labelLayout:{hideOverlap:false},
+    z:3, emphasis:{scale:1.2}};
+}
+function bboxView(points, pad){
+  const lons=points.map(p=>p[0]), lats=points.map(p=>p[1]);
+  const x0=Math.min(...lons), x1=Math.max(...lons), y0=Math.min(...lats), y1=Math.max(...lats);
+  const cx=(x0+x1)/2, cy=(y0+y1)/2;
+  const lonSpan=Math.max((x1-x0)*(pad||1.35), 4), latSpan=Math.max((y1-y0)*(pad||1.35), 2.6);
+  const zoom=Math.min(330/lonSpan, 132/latSpan, 16);
+  return {center:[cx,cy], zoom:Math.max(zoom,1.4)};
+}
+function renderTest(){
+  if(!window.MAP_READY) return;
+  const s=testStage, c=testCase;
+  const series=[pts([c.geo.concat([c.origin])],'#6b2f2f',14,true,['right'])];
+  const routes=[];
+  const active=[c.geo];
+  if(s>=1){
+    const narrow=window.innerWidth<680;
+    const citySeries=pts(c.cities,'#a67c3d',9.5, s<4 && !narrow);
+    if(s>=3) citySeries.data.forEach(d=>{
+      if(Math.hypot(d.value[0]-c.port[0][0], d.value[1]-c.port[0][1])<2.0) d.showLabel=false;
+    });
+    series.push(citySeries); active.push(...c.cities);
+    c.cities.forEach(p=>routes.push({coords:[c.geo,[p[0],p[1]]], lineStyle:{color:'#a67c3d',width:1.1,opacity:0.55,curveness:0.16}}));
+  }
+  if(s>=2){
+    series.push(pts(c.neighbor,'#8a6a3c',9.5, s<4)); active.push(...c.neighbor);
+    c.neighbor.forEach(p=>routes.push({coords:[c.geo,[p[0],p[1]]], lineStyle:{color:'#8a6a3c',width:1.3,opacity:0.6,curveness:0.3}}));
+  }
+  if(s>=3){
+    if(s<4) series.push(pts(c.port,'#5c4326',9,true,['left'])); active.push(...c.port);
+    routes.push({coords:[c.geo,[c.port[0][0],c.port[0][1]]], lineStyle:{color:'#5c4326',width:1.3,opacity:0.65,curveness:0.05}});
+  }
+  let view;
+  if(s>=4){
+    const abSeries=pts(c.abroad,'#4a3826',11,true,(i,p)=>p[0]>100?'left':(p[0]>-70?'right':(p[1]<25?(i%2?'right':'left'):(p[1]>38?'top':'right'))));
+    abSeries.data.forEach((d,i)=>{ if(i>0 && Math.hypot(d.value[0]-abSeries.data[0].value[0], d.value[1]-abSeries.data[0].value[1])<7) d.showLabel=false; });
+    series.push(abSeries); active.push(...c.abroad);
+    c.abroad.forEach(p=>routes.push({coords:[[c.port[0][0],c.port[0][1]],[p[0],p[1]]], lineStyle:{color:'#4a3826',width:1.5,opacity:0.7,curveness:0.42}}));
+    view={center:[30,8], zoom:1.42};
+  } else {
+    view=bboxView(active, s>=2?1.5:1.45);
+  }
+  testChart.setOption({
+    tooltip:{trigger:'item', formatter:p=>p.data&&p.data.label?p.data.label:p.name},
+    geo:{map:'world', roam:false, center:view.center, zoom:view.zoom,
+      itemStyle:{areaColor:'#e6d8bd', borderColor:'#b8a074', borderWidth:0.7},
+      emphasis:{disabled:true}, silent:true},
+    xAxis:null, yAxis:null,
+    series:series.concat([{type:'lines', coordinateSystem:'geo', data:routes, z:2}])
+  }, true);
+}
+function runEvent(i){
+  if(i!==testStage) return;
+  testStage=i+1;
+  const btn=testEventsEl.children[i];
+  btn.classList.add('done');
+  testFeedback.innerHTML=`<span class="fb-title">${TEST_EVENTS[i].label}</span>${TEST_EVENTS[i].fact}`;
+  renderTest();
+}
+testSurnameSel.addEventListener('change',()=>{
+  testCase=TEST_CASES[+testSurnameSel.value]; testStage=0;
+  [...testEventsEl.children].forEach(b=>b.classList.remove('done'));
+  testFeedback.innerHTML='<span class="fb-hint">选择姓氏后，依次触发历史事件，观察分布点如何扩散、收缩或分裂。</span>';
+  renderTest();
+});
+window.onMapReady=function(){ renderTest(); };
+renderTest();
+
+
+/* ================= 交互二：贵族标识鉴定所 ================= */
+const PLAQUES=[
+  {name:'von Goethe', tokens:[{t:'von ',affix:true},{t:'Goethe'}],
+   verdict:'noble', label:'真 · 贵族标识',
+   crest:'⚜', crestName:'歌德家族纹章（1782 年封）',
+   rows:[['介词词素','von = 来自（某地/某家族庄园），德语区贵族与平民共用，但 1782 年后歌德家族获帝国贵族封，介词成为合法身份符号。'],
+     ['制度史','约翰·沃尔夫冈·歌德于 1782 年获神圣罗马帝国贵族封号，姓氏由 Goethe 变为 von Goethe，此后介词正式载入贵族名册。'],
+     ['数据注记','德语区含 von 的姓氏中，仅少数见于贵族名册；介词本身不构成证据，封号文书才是。']],
+   note:'这次没有骗你——介词背后确实有一纸文书。'},
+
+  {name:'de La Fontaine', tokens:[{t:'de ',affix:true},{t:'La Fontaine'}],
+   verdict:'common', label:'伪 · 平民姓伪装',
+   crest:'✠', crestName:'无纹章',
+   rows:[['介词词素','de = 来自，法语中表示属地来源，不带贵族身份；平民以 de + 地名自饰在 18—19 世纪极为普遍。'],
+     ['制度史','法国大革命废除贵族特权后，大量市民家庭采用 de + 地名的写法，介词从身份符号退化为书写习惯。'],
+     ['数据注记','法国含 de 的姓氏中，绝大多数不见于旧制度贵族谱牒；拉封丹家族为外省市民家庭。']],
+   note:'这个词看起来像贵族，其实不是。'},
+
+  {name:'van Gogh', tokens:[{t:'van ',affix:true},{t:'Gogh'}],
+   verdict:'common', label:'伪 · 平民姓伪装',
+   crest:'✠', crestName:'无纹章',
+   rows:[['介词词素','van = 来自，荷兰语中介词 + 地名，等于“来自某某村/堤/教堂”的地址式称谓。'],
+     ['制度史','荷兰并无贵族垄断 van 的制度，商人、匠人、教士普遍使用；梵高家族属中产市民。'],
+     ['数据注记','荷兰人口中 van 姓氏占比极高，贵族占比极低，介词与爵位无对应关系。']],
+   note:'这个词看起来像贵族，其实不是。'},
+
+  {name:'Kowalski', tokens:[{t:'Kowal',affix:true},{t:'ski'}],
+   verdict:'common', label:'伪 · 平民姓伪装',
+   crest:'✠', crestName:'无纹章',
+   rows:[['后缀词素','-ski 原为波兰贵族“来自某庄园”的形容词后缀，与地名连用构成领地姓。'],
+     ['制度史','19 世纪农奴解放与户籍登记普及后，-ski 被大量平民采用；Kowalski 词根 kowal 意为“铁匠”，属职业姓。'],
+     ['数据注记','Kowalski 是当代波兰最高频姓氏之一，其规模本身就说明它早已平民化。']],
+   note:'这个词看起来像贵族，其实不是。'},
+
+  {name:'Kaiser', tokens:[{t:'Kaiser',affix:true}],
+   verdict:'common', label:'伪 · 平民姓伪装',
+   crest:'✠', crestName:'无纹章',
+   rows:[['词义词素','Kaiser = 皇帝，属绰号 / 职衔类词根，常加于为宫廷服役者、扮演皇帝的角色或体格威严者。'],
+     ['制度史','中世纪与近代德语区，宫廷仆役、乐师、工匠常因职务得名，与皇室血统无关。'],
+     ['数据注记','德语区 Kaiser 姓氏持有者绝大多数为平民，贵族谱牒中极少见。']],
+   note:'这个词看起来像贵族，其实不是。'},
+
+  {name:'König', tokens:[{t:'König',affix:true}],
+   verdict:'common', label:'伪 · 平民姓伪装',
+   crest:'✠', crestName:'无纹章',
+   rows:[['词义词素','König = 国王，与 Kaiser 同属“称号词根”，多作为绰号固定下来。'],
+     ['制度史','德语绰号姓大量来自节日扮演、酒馆诨名与领主附属关系，登记官按听写记录，不核身份。'],
+     ['数据注记','König 在德语区分布广、频次高，其基数与贵族人口量级完全不成比例。']],
+   note:'这个词看起来像贵族，其实不是。'},
+
+  {name:'Graf', tokens:[{t:'Graf',affix:true}],
+   verdict:'common', label:'伪 · 平民姓伪装',
+   crest:'✠', crestName:'无纹章',
+   rows:[['词义词素','Graf = 伯爵，本为帝国职衔；作为姓氏时多为依附于伯爵领的仆役、佃户或随从的标识。'],
+     ['制度史','中世纪庄园档案中，依附者常被记为“des Grafen Mann”（伯爵的人），后简化为 Graf。'],
+     ['数据注记','Graf 是德语区常见姓氏，持有者绝大多数并非贵族。']],
+   note:'这个词看起来像贵族，其实不是。'},
+
+  {name:'Smith', tokens:[{t:'Smith',affix:true}],
+   verdict:'common', label:'伪 · 平民姓伪装',
+   crest:'✠', crestName:'无纹章',
+   rows:[['词义词素','Smith = 铁匠，英语世界最典型的职业姓，与土地、血统、封号均无关联。'],
+     ['制度史','英格兰姓氏定型于 13—14 世纪，按谋生手艺称呼是主流路径，铁匠在每个村镇都存在。'],
+     ['数据注记','Smith 长期位居英语姓氏频率前列，其庞大基数说明它是最“平民”的姓。']],
+   note:'这个词看起来像贵族，其实不是。'},
+
+  {name:'von Habsburg', tokens:[{t:'von ',affix:true},{t:'Habsburg'}],
+   verdict:'noble', label:'真 · 贵族标识',
+   crest:'⚜', crestName:'金底红狮 · 哈布斯堡原始纹章',
+   rows:[['介词词素','von 在德语中字面只是“来自”，中世纪晚期起被制度化为贵族姓氏前缀，皇帝授爵时常将 von 与封地名一并写入姓名。'],
+     ['制度史','家族名源自瑞士阿格劳州的哈布斯堡城堡，本义“来自哈布斯堡的人”；1273 年鲁道夫一世登帝国皇位，1278 年吞并奥地利，遂由地方来源标记升格为欧洲最显赫的王朝姓。1919 年奥地利废除贵族制后法律禁用 von 作贵族标识，但禁令仅及奥地利公民，德、瑞后裔仍可保留。'],
+     ['数据注记','Habsburg 现代极为稀薄：美国约 44 人、德国 25 人、奥地利 11 人、加拿大 4 人；加泰罗尼亚户籍排名落在 99,507 的尾部区间。统治半个欧洲的姓氏，在人口数据上几乎不可见。']],
+   note:'介词背后是一整套王朝文书；但姓氏今天在人口数据里几乎不可见。'},
+
+  {name:'van Wassenaer', tokens:[{t:'van ',affix:true},{t:'Wassenaer'}],
+   verdict:'noble', label:'真 · 贵族标识',
+   crest:'⚜', crestName:'四分盾：红底三银新月 × 蓝底金横梁',
+   rows:[['介词词素','van 与德语 von、法语 de 不同，荷兰语制度史上从未限定为贵族专属：最卑微的平民姓可有 van，显赫贵族也可有 van，许多古老贵族反而不用 van。它的全部含义就是“来自”。'],
+     ['制度史','家族是荷兰县仍存续的最古老贵族，首见文献于 1200 年（Philippus de Wasnare）；1340 年获莱顿城堡主头衔，1814 年纳入王国贵族名册，Wassenaer-Starrenburg 分支封伯爵。其贵族性来自八百年连续谱系与王国登记，而非 van 介词。'],
+     ['数据注记','分布集中于南荷兰省瓦瑟纳尔村与海牙周边；同名词根也曾见于铁匠 Frans Gerritss Wassenaer。贵族分支与平民同名者共享同一地理词根。']],
+   note:'贵族性来自谱系与登记，van 本身不证明任何身份。'},
+
+  {name:'Radziwiłł', tokens:[{t:'Radziwiłł',affix:true}],
+   verdict:'noble', label:'真 · 贵族标识',
+   crest:'⚜', crestName:'Trąby 号角纹章 · 三支黑猎角衔环相连',
+   rows:[['无介词词素','Radziwiłł 不借 von / de / van 标示身份，词源为立陶宛—波兰人名 Radvila，直接来自始祖 Radvila Astikaitis 的人名，而非地产。东欧体系中，纹章归属（herb）与亲王头衔承担了西欧介词的功能。'],
+     ['制度史','15 世纪自立陶宛大公国中等贵族崛起，1518 年获帝国亲王（Reichsfürst）衔，1547 年获波立联邦亲王（książę）地位；1413 年霍洛德沃联合授 Trąby 纹章。在贵族共和国语境中，纹章使用权比姓氏前缀更具法律分量。'],
+     ['数据注记','2008 年波兰境内仅 178 人持有，全球约 170 人，密度约 1:226,243；立陶宛、白俄罗斯、乌克兰以 Radvila / Radzivił 形式存在，同样极稀少。']],
+   note:'没有介词，头衔与纹章就是它的贵族标识。'},
+
+  {name:'Colonna', tokens:[{t:'Colonna',affix:true}],
+   verdict:'noble', label:'真 · 贵族标识',
+   crest:'⚜', crestName:'红底银柱 · 柱头柱基加金（言说纹章）',
+   rows:[['无介词词素','Colonna 为单一词，无贵族小品词；意大利语意为“柱子”，纹章直接把姓氏画成图像（言说纹章）。家族名来自教会国境内的科隆纳镇，姓氏记录的是对领土的占有，而非“来自”某地。'],
+     ['制度史','12 世纪已有记载；1303 年 Sciarra Colonna 于阿纳尼俘虏教宗博尼法斯八世，家族成员含教宗马丁五世与至少 20 位枢机；1520 年 Fabrizio Colonna 获帕利亚诺公爵衔与那不勒斯世袭大元帅。贵族性来自罗马城市政治与教廷权力中持续数世纪的军事制度存在，不靠前缀字母。'],
+     ['数据注记','全球约 21,958 人持有，其中意大利 11,931 人，境内频率 1:5,126，排名第 593；普利亚占 41%、拉齐奥 12%、皮埃蒙特 9%。贵族核心极小，词根在南部平民中广泛分布。']],
+   note:'同一姓氏横跨亲王家族与南部平民家庭，单看字母无法定论。'},
+
+  {name:'Percy', tokens:[{t:'Percy',affix:true}],
+   verdict:'noble', label:'真 · 贵族标识',
+   crest:'⚜', crestName:'Percy modern：金底蓝直立狮子',
+   rows:[['无介词词素','Percy 本是诺曼底地名 Percy-en-Auge；英格兰与威尔士贵族姓氏历史上极少使用 de / von / van 小品词，在英格兰固定为姓后，不再需要介词标示来源或身份。英国贵族的身份信号不在字母组合中，而在头衔、纹章与土地的连续占有中。'],
+     ['制度史','英格兰北部中世纪最强贵族家族之一，与内维尔家族世仇被史家视为玫瑰战争前奏之一；姓氏被当作可经女系继承、由议会法案确认的财产，与土地、爵位、纹章捆绑为一束权利。今“蓝狮”纹章源自布拉班特公爵家族，来自一次婚姻注入的欧陆符号。'],
+     ['数据注记','全球约 17,562 人，英格兰约 3,172 人（1:17,566），苏格兰约 230 人；美国 2020 年普查 4,062 人。“平民同名者”规模远小于 Colonna 式扩散，英国贵族姓的稀缺性更多由人口基数决定，而非法律独占。']],
+   note:'身份信号藏在头衔、纹章与土地占有里，不在前缀字母中。'}
+];
+const heraldDesk=document.getElementById('heraldDesk');
+const heraldProgress=document.getElementById('heraldProgress');
+let heraldIdx=0, heraldDone=0, heraldAnswered=false;
+
+function heraldTokens(p){
+  return p.tokens.map(t=>t.affix?`<span class="affix">${t.t}</span>`:t.t).join('');
+}
+function renderPlaque(){
+  heraldAnswered=false;
+  const p=PLAQUES[heraldIdx];
+  heraldProgress.textContent=`档案架 · 第 ${heraldIdx+1} / ${PLAQUES.length} 号铭牌　｜　已鉴定 ${heraldDone} 件`;
+  heraldDesk.innerHTML=`
+    <div class="lens" id="heraldLens"></div>
+    <div class="plaque" id="heraldPlaque">
+      <div class="pname">${heraldTokens(p)}</div>
+      <div class="pmini">纹章院 · 待鉴定铭牌</div>
+    </div>
+    <div class="herald-judge">
+      <button id="judgeNoble">真 · 贵族标识</button>
+      <button id="judgeCommon">伪 · 平民伪装</button>
+    </div>`;
+  bindLens();
+  document.getElementById('judgeNoble').addEventListener('click',()=>judge('noble'));
+  document.getElementById('judgeCommon').addEventListener('click',()=>judge('common'));
+}
+function bindLens(){
+  const lens=document.getElementById('heraldLens');
+  const desk=heraldDesk;
+  const affixes=heraldDesk.querySelectorAll('.affix');
+  function move(e){
+    const r=desk.getBoundingClientRect();
+    const x=e.clientX-r.left, y=e.clientY-r.top;
+    lens.style.left=x+'px'; lens.style.top=y+'px'; lens.style.opacity=1;
+    affixes.forEach(a=>{
+      const b=a.getBoundingClientRect(), c=desk.getBoundingClientRect();
+      const cx=b.left-c.left+b.width/2, cy=b.top-c.top+b.height/2;
+      const d=Math.hypot(cx-x,cy-y);
+      a.classList.toggle('lit', d < 115);
+    });
+  }
+  desk.onmousemove=move;
+  desk.onmouseleave=()=>{lens.style.opacity=0;affixes.forEach(a=>a.classList.remove('lit'));};
+}
+function judge(pick){
+  if(heraldAnswered) return;
+  heraldAnswered=true;
+  const p=PLAQUES[heraldIdx];
+  const right=pick===p.verdict;
+  if(right) heraldDone++;
+  heraldDesk.innerHTML=`
+    <div class="plaque-back">
+      <div class="crest">${p.crest}</div>
+      <div class="bk">
+        <h4>${p.name} · 鉴定档案</h4>
+        <div class="row" style="font-size:0.85rem;color:#6f553f;">${p.crestName}</div>
+        ${p.rows.map(r=>`<div class="row"><strong>${r[0]}：</strong>${r[1]}</div>`).join('')}
+        <div class="seal" style="border-color:${right?'#a67c3d':'#8b1f1f'};color:${right?'#a67c3d':'#8b1f1f'};">${right?'真':'伪'}　<span style="font-size:0.72rem;letter-spacing:0.08em;">${p.label.split(' · ')[1]}</span></div>
+        ${right?'':`<div class="hand">档案员批注：${p.note}</div>`}
+        <div class="row" style="margin-top:1rem;"><button class="arch-replay" id="heraldNext">翻下一件铭牌</button></div>
+      </div>
+    </div>`;
+  document.getElementById('heraldNext').addEventListener('click',()=>{
+    heraldIdx=(heraldIdx+1)%PLAQUES.length;
+    renderPlaque();
+  });
+  heraldProgress.textContent=`档案架 · 第 ${heraldIdx+1} / ${PLAQUES.length} 号铭牌　｜　已鉴定 ${heraldDone} 件`;
+}
+renderPlaque();
+
+/* ================= 交互三：档案调阅室 ================= */
+const ARCHIVE=[
+  {drawer:'美国', name:'Donald Trump', no:'US-0117', origin:'德国', options:['德国','荷兰','苏格兰','美国'],
+   route:'德国·卡尔施塔特 → 美国·纽约', revision:'家族自普法尔茨地区移居北美，姓氏在英语拼写中保留 Trump 形式，未发生词尾脱落。',
+   note:'这个姓骗过了大多数人——它听着像英格兰地名，祖籍却在莱茵河畔。',
+   stats:[['在美姓氏频率（示意）','约 0.02%'],['族裔构成（示意）','德裔背景为主'],['最早入境记录','19 世纪末']]},
+  {drawer:'美国', name:'Joe Biden', no:'US-0234', origin:'爱尔兰', options:['爱尔兰','英国','德国','意大利'],
+   route:'爱尔兰·劳斯郡 → 美国·宾夕法尼亚', revision:'父系祖先为爱尔兰移民，姓氏 Biden 由爱尔兰父名在英语环境中定型。',
+   note:'听起来像英语本土姓，根却在爱尔兰海岸。',
+   stats:[['在美姓氏频率（示意）','约 0.01%'],['族裔构成（示意）','爱尔兰裔为主'],['最早入境记录','19 世纪中叶']]},
+  {drawer:'美国', name:'Barack Obama', no:'US-0308', origin:'肯尼亚', options:['肯尼亚','爱尔兰','英国','尼日利亚'],
+   route:'肯尼亚·尼亚马霍马 → 美国·夏威夷', revision:'父系为卢奥族，姓氏 Obama 为肯尼亚父名 / 部族名，进入英语社会后原样保留。',
+   note:'凭这个拉丁化拼写很容易误判为欧美本土姓。',
+   stats:[['在美姓氏频率（示意）','极低'],['族裔构成（示意）','肯尼亚卢奥族'],['最早入境记录','20 世纪中后期']]},
+  {drawer:'美国', name:'Arnold Schwarzenegger', no:'US-0412', origin:'奥地利', options:['奥地利','德国','瑞士','美国'],
+   route:'奥地利·施蒂利亚 → 美国·加利福尼亚', revision:'长复合姓氏在移民登记中完整保留，未做简化；词尾 -egger 为德语区典型构词。',
+   note:'拼写如此“德意志”，祖籍确实就在阿尔卑斯山东北麓。',
+   stats:[['在美姓氏频率（示意）','极低'],['族裔构成（示意）','奥地利裔'],['最早入境记录','20 世纪中期']]},
+  {drawer:'美国', name:'Henry Kissinger', no:'US-0519', origin:'德国', options:['德国','奥地利','匈牙利','波兰'],
+   route:'德国·菲尔特 → 美国·纽约', revision:'犹太家庭自巴伐利亚移居美国，姓氏 Kissinger 源自德国地名 Küssingen，保持原拼写。',
+   note:'中欧读音与拼写，容易被猜成东欧裔。',
+   stats:[['在美姓氏频率（示意）','极低'],['族裔构成（示意）','德裔犹太人'],['最早入境记录','1930 年代']]},
+  {drawer:'美国', name:'Madonna Ciccone', no:'US-0621', origin:'意大利', options:['意大利','爱尔兰','法国','西班牙'],
+   route:'意大利·阿布鲁佐 → 美国·密歇根', revision:'父系为意大利裔，姓氏 Ciccone 为意大利职业 / 地名姓，-one 指小后缀完整保留。',
+   note:'艺人以名行世，姓氏里的意大利尾缀反而被忽略了。',
+   stats:[['在美姓氏频率（示意）','低'],['族裔构成（示意）','意大利裔为主'],['最早入境记录','20 世纪初']]},
+  {drawer:'美国', name:'Albert Einstein', no:'US-0703', origin:'德国', options:['德国','奥地利','瑞士','波兰'],
+   route:'德国·乌尔姆 → 瑞士 → 美国·新泽西', revision:'姓氏 Einstein 为德语区地名 / 绰号姓（“一块石头”），跨瑞士与美国移居过程中拼写未改。',
+   note:'大科学家的姓氏常被误当作泛中欧犹太姓。',
+   stats:[['在美姓氏频率（示意）','低'],['族裔构成（示意）','德裔犹太人'],['最早入境记录','20 世纪 30 年代']]},
+  {drawer:'美国', name:'Nikola Tesla', no:'US-0815', origin:'塞尔维亚', options:['塞尔维亚','克罗地亚','奥地利','匈牙利'],
+   route:'塞尔维亚血统·斯米连（今克罗地亚境内）→ 美国·纽约', revision:'姓氏 Tesla 为塞尔维亚父名 / 职业姓，-a 后缀在斯拉夫语区定型；出生地随边境更迭。',
+   note:'出生地今天在克罗地亚版图上，家族认同与姓氏归属却是塞尔维亚。',
+   stats:[['在美姓氏频率（示意）','极低'],['族裔构成（示意）','塞尔维亚裔'],['最早入境记录','19 世纪末']]},
+  {drawer:'加拿大', name:'Ryan Reynolds', no:'CA-0104', origin:'爱尔兰', options:['爱尔兰','英国','加拿大','苏格兰'],
+   route:'爱尔兰 → 加拿大·不列颠哥伦比亚', revision:'Reynolds 由爱尔兰父名 Raghnall 经英语转写而来，-s 所有格后缀在英语环境中定型。',
+   note:'加拿大本土出生，姓氏根脉仍在爱尔兰海对岸。',
+   stats:[['在加姓氏频率（示意）','低'],['族裔构成（示意）','爱尔兰裔为主'],['最早入境记录','19 世纪']]},
+  {drawer:'澳大利亚', name:'Kylie Minogue', no:'AU-0118', origin:'爱尔兰', options:['爱尔兰','英国','澳大利亚','法国'],
+   route:'爱尔兰 → 澳大利亚·墨尔本', revision:'Minogue 为爱尔兰姓氏在英语中的转写形式，-ogue 词尾保留了盖尔语痕迹。',
+   note:'澳洲艺人名下，姓氏藏着爱尔兰移民史。',
+   stats:[['在澳姓氏频率（示意）','低'],['族裔构成（示意）','爱尔兰裔'],['最早入境记录','19 世纪']]},
+  {drawer:'新西兰', name:'Russell Crowe', no:'NZ-0097', origin:'英国', options:['英国','爱尔兰','新西兰','澳大利亚'],
+   route:'英国·威尔士边境 → 新西兰·惠灵顿', revision:'Crowe 为英格兰 / 威尔士绰号姓（弯曲的嘴），随英国移民进入新西兰后保持原拼写。',
+   note:'出生在新西兰，姓氏却是典型的不列颠岛旧姓。',
+   stats:[['在新姓氏频率（示意）','低'],['族裔构成（示意）','英裔为主'],['最早入境记录','19 世纪']]},
+  {drawer:'美国', name:'Herbert Hoover', no:'US-0031', origin:'德国', options:['德国','英国','荷兰','瑞士'],
+   route:'德国·普法尔茨 → 美国·艾奥瓦', revision:'Huber → Hoover：德语 Huber 与英语 Hoover 发音相近，拼写被“英语化”为一眼可读的形态。不是截短，也不是替换，而是语音对等改写——保留原姓的发音骨架，只换了一套英语的字母外衣。',
+   note:'看起来像吸尘器，其实是德国农民的儿子。',
+   stats:[['在美姓氏频率（示意）','约 0.03%'],['族裔构成（示意）','德裔、瑞士裔为主'],['最早入境记录','18 世纪']]},
+  {drawer:'美国', name:'Joe Manchin', no:'US-0047', origin:'意大利', options:['意大利','爱尔兰','英国','德国'],
+   route:'意大利·阿布鲁佐 → 美国·西弗吉尼亚', revision:'Mancini → Manchin：意大利语尾元音 -i 被削去，替换为英语中更“沉默”的 -in。改写动作在档案上表现为尾字母的滑落与替换，像一枚意大利邮票被磨掉了边缘的齿孔。Mancini 源自 mancino，意为“左撇子”。',
+   note:'姓里写着“左撇子”，档案上写着“意大利”。',
+   stats:[['在美姓氏频率（示意）','低'],['族裔构成（示意）','意大利裔为主'],['最早入境记录','20 世纪初']]},
+  {drawer:'美国', name:'Ron Wyden', no:'US-0053', origin:'德国（犹太裔）', options:['德国','瑞典','荷兰','奥地利'],
+   route:'德国·布雷斯劳 → 美国·俄勒冈', revision:'Weidenreich → Wyden：大幅截短，砍去后半段，只留下简短、发音清晰的残余。与 Drumpf→Trump 的“优雅截短”不同，这次几乎抹去了原姓的全部词义痕迹（Weidenreich 与“柳树”“富饶”相关）。',
+   note:'父亲在二战服役后改了姓，新闻业需要一个好念的名字。',
+   stats:[['在美姓氏频率（示意）','极低'],['族裔构成（示意）','德裔犹太人'],['最早入境记录','1930 年代']]},
+  {drawer:'美国', name:'Al Smith', no:'US-0062', origin:'爱尔兰（母系）＋意大利（父系，推测）', options:['英国','爱尔兰','意大利','德国'],
+   route:'爱尔兰 / 意大利（推测） → 美国·纽约', revision:'没有可见的字母改写——Smith 纹丝不动。修订记录栏只有一行打字稿：“姓氏本身没有变形，变形发生在档案之外。”父亲一方的欧洲祖源因记录缺失而模糊，Smith 的英语外观使这种模糊被进一步放大。',
+   note:'最彻底的遮蔽，是一个不需要被改写的姓。',
+   stats:[['在美姓氏频率（示意）','约 1%'],['族裔构成（示意）','英裔、爱尔兰裔为主'],['最早入境记录','17 世纪']]},
+  {drawer:'加拿大', name:'Vladimir Kaye', no:'CA-0014', origin:'乌克兰', options:['英格兰','法国','乌克兰','波兰'],
+   route:'乌克兰·加利西亚 → 加拿大·渥太华', revision:'Kysilewskyj → Kaye：不是移民本人主动选择，而是被“签署”的改名。战时政府需要一位能联络乌克兰裔社群的公务员，但 Kysilewskyj 被认为“对英语加拿大人来说是一个令人困惑的绕口令”，官员直接将他签为 Kaye。档案上是一支不属于档案主人的钢笔，划掉原名、写下新名。',
+   note:'名字不是他改的，是别人替他改的。',
+   stats:[['在加姓氏频率（示意）','极低'],['族裔构成（示意）','乌克兰裔'],['最早入境记录','20 世纪初']]},
+  {drawer:'加拿大', name:'Chrystia Freeland', no:'CA-0022', origin:'乌克兰', options:['苏格兰','英格兰','乌克兰','德国'],
+   route:'乌克兰·喀尔巴阡 → 加拿大·艾伯塔', revision:'Freeland 不是改姓的结果——它是父系的英语姓氏，乌克兰血统来自母系（外祖父母均为乌克兰出生）。档案呈现为不寻常的双栏结构：姓氏栏 Freeland 标注“父系，英语”，旁栏“母系姓氏”以乌克兰语字母写着 Chomiak，并附注“她在家中与子女说乌克兰语”。',
+   note:'姓是英语的，舌头是乌克兰的。',
+   stats:[['在加姓氏频率（示意）','低'],['族裔构成（示意）','英裔 ＋ 乌克兰裔'],['最早入境记录','19 世纪末 / 20 世纪']]},
+  {drawer:'澳大利亚', name:'George Georges', no:'AU-0019', origin:'希腊', options:['法国','英格兰','希腊','意大利'],
+   route:'希腊·卡斯特洛里佐岛 → 澳大利亚·昆士兰', revision:'Georgouras → Georges：两端同时被削去——前半段 Georg- 保留，后半段 -ouras 剪掉，末端加一个视觉上“优雅”的 -es。本人说，Georgouras“乍看之下在英语中不可发音，在希腊语中也不可发音”。这是一次双向不可读性驱动的简化。',
+   note:'改姓的理由，写在两种语言里。',
+   stats:[['在澳姓氏频率（示意）','低'],['族裔构成（示意）','希腊裔'],['最早入境记录','20 世纪初']]},
+  {drawer:'澳大利亚', name:'Claudia Karvan', no:'AU-0034', origin:'希腊', options:['土耳其','捷克','希腊','亚美尼亚'],
+   route:'希腊·小亚细亚 → 澳大利亚·悉尼', revision:'Karvaniardos → Karvan：典型的截短，但截短位置值得注意——保留前段 Karvan-，剪掉后段 -iardos。与 Drumpf→Trump 的尾字母截短不同，这里保留了词根的完整发音单元，使新姓氏读起来像一个“天然存在”的姓，而不是明显的残片。',
+   note:'继父从希腊来，把姓剪到刚好够用。',
+   stats:[['在澳姓氏频率（示意）','极低'],['族裔构成（示意）','希腊裔'],['最早入境记录','20 世纪中期']]},
+  {drawer:'新西兰', name:'Hans Tapsell', no:'NZ-0011', origin:'丹麦', options:['英格兰','马恩岛','丹麦','德国'],
+   route:'丹麦·哥本哈根 → 英国商船队 → 新西兰·丰盛湾', revision:'Felix → Tapsell，机制极其特殊：他冒充了一个马恩岛人，声称外国口音来自马恩岛（当时该岛仍以盖尔语为主），并采纳一个马恩岛姓氏来解释口音。这不是简化或翻译，而是一次表演性身份替换。',
+   note:'这个姓是一个故事，而他讲了三十年。',
+   stats:[['在新姓氏频率（示意）','极低'],['族裔构成（示意）','丹麦裔（自述马恩岛裔）'],['最早入境记录','19 世纪初']]}
+];
+const drawerTabs=document.getElementById('drawerTabs');
+const archiveStage=document.getElementById('archiveStage');
+let currentDrawer='美国', currentCard=null;
+
+[...new Set(ARCHIVE.map(a=>a.drawer))].forEach(d=>{
+  const b=document.createElement('button'); b.textContent=d; b.dataset.d=d;
+  if(d===currentDrawer) b.classList.add('active');
+  b.addEventListener('click',()=>{currentDrawer=d;[...drawerTabs.children].forEach(x=>x.classList.remove('active'));b.classList.add('active');drawCard();});
+  drawerTabs.appendChild(b);
+});
+function drawCard(){
+  const pool=ARCHIVE.filter(a=>a.drawer===currentDrawer);
+  currentCard=pool[Math.floor(Math.random()*pool.length)];
+  const initials=currentCard.name.split(' ').map(w=>w[0]).slice(0,2).join('');
+  archiveStage.innerHTML=`
+    <div class="arch-card">
+      <div class="arch-portrait">${initials}</div>
+      <div class="arch-meta">
+        <h3>${currentCard.name}</h3>
+        <div class="arch-no">档案编号 ${currentCard.no} · 调阅于移民国抽屉「${currentCard.drawer}」</div>
+        <div class="arch-seal">祖籍待查</div>
+        <p class="arch-note">凭姓氏表面印象，圈选你判断的祖籍地区：</p>
+        <div class="arch-options">
+          ${currentCard.options.map(o=>`<button data-opt="${o}">${o}</button>`).join('')}
+        </div>
+      </div>
+    </div>`;
+  archiveStage.querySelectorAll('.arch-options button').forEach(btn=>{
+    btn.addEventListener('click',()=>reveal(btn.dataset.opt, btn));
+  });
+}
+function reveal(picked, btn){
+  archiveStage.querySelectorAll('.arch-options button').forEach(b=>b.classList.remove('picked'));
+  btn.classList.add('picked');
+  const correct=picked===currentCard.origin;
+  setTimeout(()=>{
+    archiveStage.innerHTML=`
+      <div class="arch-card">
+        <div class="arch-portrait">${currentCard.name.split(' ').map(w=>w[0]).slice(0,2).join('')}</div>
+        <div class="arch-meta arch-inner">
+          <div class="arch-map">
+            <div class="plate-cap">附图 · 迁徙路径</div>
+            <svg viewBox="0 0 300 300" preserveAspectRatio="none">
+              <path d="M30 235 C 110 200, 190 120, 268 65" fill="none" stroke="#6b2f2f" stroke-width="1.6" stroke-dasharray="5 3"/>
+              <circle cx="30" cy="235" r="4" fill="#6b2f2f"/>
+              <circle cx="268" cy="65" r="4" fill="#4a3826"/>
+            </svg>
+            <div class="compass">✦</div>
+          </div>
+          <div class="arch-record">
+            <h4>姓氏修订档案 · ${currentCard.no}</h4>
+            <div class="row">迁徙路径：${currentCard.route}</div>
+            <div class="row">改写记录：${currentCard.revision}</div>
+            <table class="arch-table">
+              ${currentCard.stats.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}
+            </table>
+            <div class="arch-stamp ${correct?'stamp-gold':'stamp-red'}">${correct?'祖籍核验 · 相符':'祖籍核验 · 不符'}</div>
+            ${correct?'':'<div class="arch-note" style="margin-top:0.6rem;">批注：${currentCard.note}</div>'}
+          </div>
+        </div>
+      </div>
+      <button class="arch-replay" id="archReplay">再调一份档案</button>`;
+    document.getElementById('archReplay').addEventListener('click',drawCard);
+  }, 500);
+}
+drawCard();
+
+/* ================= 自适应 ================= */
+window.addEventListener('resize', ()=>{
+  mapChart.resize(); sankeyChart.resize(); barChart.resize(); testChart.resize(); if(typeof renderTest==='function') renderTest();
+});
+</script>
+</body>
+</html>
+<!-- （注：内容由AI生成） -->
